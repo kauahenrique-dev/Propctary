@@ -1170,6 +1170,50 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- Motor de Rotação de Templates ---------- */
+    .approach-card { flex-direction: column; align-items: stretch; gap: 11px; }
+    .approach-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .approach-top .control-label { flex: 0 1 auto; }
+    .approach-segmented { flex-wrap: wrap; }
+    .approach-btn { flex: 1 1 auto; justify-content: flex-start; }
+    .approach-btn .mode-btn-copy strong { white-space: normal; }
+    .approach-btn.active[data-approach="auto"] .mode-btn-copy small { color: #86EFAC; }
+    .approach-btn.active[data-approach="manual"] .mode-btn-copy small { color: #FCD34D; }
+    .approach-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+    .approach-meta-text { color: var(--muted-2); font-size: 10px; line-height: 1.45; }
+    .template-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 4px 9px;
+      border: 1px solid rgba(99, 102, 241, .32);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #C7D2FE;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .template-notice::before { content: ''; width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--green); }
+    .legacy-mode-wrap { transition: opacity .18s ease; }
+    .legacy-mode-wrap.is-inactive { opacity: .62; }
+    .legacy-mode-wrap.is-inactive:hover { opacity: .9; }
+    .action-btn.swap { border-color: rgba(99, 102, 241, .28); background: rgba(99, 102, 241, .08); color: #C7D2FE; }
+    .action-btn.swap:hover { background: var(--accent-soft); border-color: rgba(99, 102, 241, .5); color: #E0E7FF; }
+    .preview-template-info { margin: 10px 0 0; color: #C7D2FE; font-size: 10.5px; line-height: 1.5; font-weight: 500; }
+    @media (max-width: 1220px) {
+      .approach-btn { flex: 1 1 165px; }
+    }
+    @media (max-width: 820px) {
+      .approach-top { flex-direction: column; align-items: stretch; gap: 8px; }
+      .approach-top .control-label { flex-direction: row; align-items: baseline; justify-content: space-between; }
+      .approach-segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .approach-btn { justify-content: flex-start; padding: 8px; }
+      .approach-btn[data-approach="auto"] { grid-column: span 2; justify-content: center; }
+      .approach-bottom { flex-direction: column; align-items: flex-start; gap: 7px; }
     }</style>
 </head>
 <body>
@@ -1259,10 +1303,10 @@
       </section>
 
       <section class="control-card" aria-label="Controles de envio e ações">
-        <div class="mode-wrap">
+        <div class="mode-wrap legacy-mode-wrap" id="legacyModeWrap">
           <div class="control-label">
             <span class="eyebrow">Modo de envio</span>
-            <span class="control-hint">Aplicado a todos os envios</span>
+            <span class="control-hint">Ativo no estilo Modelo do Nicho</span>
           </div>
           <div class="segmented" id="modeSegmented" role="group" aria-label="Modo de envio">
             <button type="button" class="mode-btn" data-mode="seguro" aria-pressed="false">
@@ -1295,6 +1339,41 @@
             <svg class="icon" aria-hidden="true"><use href="#i-restore"></use></svg>
             <span>Restaurar Backup (.JSON)</span>
           </button>
+        </div>
+      </section>
+
+      <section class="control-card approach-card" aria-label="Estilo de abordagem">
+        <div class="approach-top">
+          <div class="control-label">
+            <span class="eyebrow">Estilo de abordagem</span>
+            <span class="control-hint" id="approachHint">Sorteia uma variação diferente a cada envio, sem repetir a anterior.</span>
+          </div>
+          <div class="segmented approach-segmented" id="approachSegmented" role="group" aria-label="Estilo de abordagem">
+            <button type="button" class="mode-btn approach-btn" data-approach="auto" aria-pressed="false" title="Rotação Automática (Anti-Bloqueio): sorteia um template diferente a cada envio">
+              <svg class="icon" aria-hidden="true"><use href="#i-restore"></use></svg>
+              <span class="mode-btn-copy"><strong>Rotação Automática</strong><small>(Anti-Bloqueio)</small></span>
+            </button>
+            <button type="button" class="mode-btn approach-btn" data-approach="curta" aria-pressed="false" title="Somente variações curtas e diretas, de 3 a 4 linhas">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+              <span class="mode-btn-copy"><strong>Curtas</strong><small>(Diretas ao ponto)</small></span>
+            </button>
+            <button type="button" class="mode-btn approach-btn" data-approach="dor" aria-pressed="false" title="Variações focadas na dor do negócio e na solução">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span class="mode-btn-copy"><strong>Focada em Dor</strong><small>(Problema + solução)</small></span>
+            </button>
+            <button type="button" class="mode-btn approach-btn" data-approach="portfolio" aria-pressed="false" title="Variações de portfólio local com entrega em 48h">
+              <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+              <span class="mode-btn-copy"><strong>Portfólio Local</strong><small>(Modelo + 48h)</small></span>
+            </button>
+            <button type="button" class="mode-btn approach-btn" data-approach="manual" aria-pressed="false" title="Usa os textos de Editar Links &amp; Textos conforme o Modo de envio">
+              <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+              <span class="mode-btn-copy"><strong>Modelo do Nicho</strong><small>(Textos manuais)</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="approach-bottom">
+          <span class="approach-meta-text" id="approachMeta">8 templates por nicho — nunca repete o mesmo índice duas vezes seguidas.</span>
+          <span class="template-notice" id="lastTemplateNotice" role="status" hidden></span>
         </div>
       </section>
 
@@ -1584,12 +1663,17 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
           </div>
         </div>
         <div class="message-box" id="previewMessage"></div>
+        <p class="preview-template-info" id="previewTemplateInfo" hidden></p>
         <p class="preview-note">
           <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
           Revise o texto antes de enviar. O link do WhatsApp será montado com o número limpo e a mensagem codificada.
         </p>
       </div>
       <footer class="modal-footer split-footer">
+        <button class="btn" type="button" id="btnShufflePreview" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-restore"></use></svg>
+          <span>Sortear Outra</span>
+        </button>
         <button class="btn" type="button" id="btnCopyMessage">
           <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
           <span>Copiar Texto</span>
@@ -1705,6 +1789,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   </svg>
 
+  <script src="templates.js"></script>
   <script>(() => {
   'use strict';
 
@@ -1725,6 +1810,23 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
 
   const STATUS_VALUES = Object.keys(STATUS_LABELS);
   const MODE_LABELS = { seguro: '1º Contato Seguro (Sem Link)', direto: 'Proposta Direta (Com Link)' };
+  const APPROACH_LABELS = {
+    auto: 'Rotação Automática (Anti-Bloqueio)',
+    curta: 'Curtas e Diretas',
+    dor: 'Focada em Dor',
+    portfolio: 'Portfólio Local (48h)',
+    manual: 'Modelo do Nicho'
+  };
+  const APPROACH_VALUES = Object.keys(APPROACH_LABELS);
+  const APPROACH_HINTS = {
+    auto: 'Sorteia uma variação diferente a cada envio, sem repetir a anterior.',
+    curta: 'Somente variações curtas e diretas, de 3 a 4 linhas.',
+    dor: 'Variações focadas na dor do negócio e na solução.',
+    portfolio: 'Variações de portfólio local com entrega em 48h.',
+    manual: 'Usa os textos de “Editar Links & Textos” conforme o Modo de envio.'
+  };
+  const TEMPLATE_STYLE_FALLBACK = { curta: 'Curta e Direta', dor: 'Focada em Dor', portfolio: 'Portfólio Local (48h)' };
+  const TEMPLATE_DEFAULT_KEY = 'geral-outros';
 
   const PRESET_NICHES = [
     {
@@ -1779,6 +1881,10 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
   let corruptedStorageFound = false;
   let confirmCallback = null;
   let previewLeadId = null;
+  let previewInfo = null;
+  let previewTexto = '';
+  let selecaoTemplatePorLead = {};
+  let ultimoTemplateInfo = null;
   let pendingRestore = null;
   let nichosDraft = null;
   let lastFocusedElement = null;
@@ -1906,7 +2012,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
         palavrasChave: [...nicho.palavrasChave]
       })),
       leads: [],
-      config: { modoEnvio: 'seguro' },
+      config: { modoEnvio: 'seguro', abordagem: 'auto', ultimoTemplate: {} },
       criadoEm: agora,
       atualizadoEm: agora
     };
@@ -1936,7 +2042,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       schemaVersion: APP_VERSION,
       nichos: [],
       leads: [],
-      config: { modoEnvio: 'seguro' },
+      config: { modoEnvio: 'seguro', abordagem: 'auto', ultimoTemplate: {} },
       criadoEm: padrao.criadoEm,
       atualizadoEm: new Date().toISOString()
     };
@@ -2003,6 +2109,20 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       resultado.config.modoEnvio = origem.config.modoEnvio;
     } else if (origem.modoEnvio === 'seguro' || origem.modoEnvio === 'direto') {
       resultado.config.modoEnvio = origem.modoEnvio;
+    }
+    if (origem.config && typeof origem.config === 'object' && APPROACH_VALUES.includes(origem.config.abordagem)) {
+      resultado.config.abordagem = origem.config.abordagem;
+    }
+    const ultimoOrigem = origem.config && typeof origem.config === 'object' && origem.config.ultimoTemplate && typeof origem.config.ultimoTemplate === 'object'
+      ? origem.config.ultimoTemplate
+      : null;
+    if (ultimoOrigem) {
+      Object.keys(ultimoOrigem).forEach((chave) => {
+        const valor = ultimoOrigem[chave];
+        if (Number.isInteger(valor) && valor >= 0 && valor < 100) {
+          resultado.config.ultimoTemplate[chave] = valor;
+        }
+      });
     }
 
     const nichosPorId = new Map(resultado.nichos.map((nicho) => [nicho.id, nicho]));
@@ -2166,6 +2286,11 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     statRespondeu: $('#statRespondeu'),
     statFechados: $('#statFechados'),
     modeSegmented: $('#modeSegmented'),
+    legacyModeWrap: $('#legacyModeWrap'),
+    approachSegmented: $('#approachSegmented'),
+    approachHint: $('#approachHint'),
+    approachMeta: $('#approachMeta'),
+    lastTemplateNotice: $('#lastTemplateNotice'),
     btnOpenCsv: $('#btnOpenCsv'),
     btnNewLead: $('#btnNewLead'),
     btnImport: $('#btnImport'),
@@ -2220,6 +2345,8 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     previewNiche: $('#previewNiche'),
     previewMode: $('#previewMode'),
     previewMessage: $('#previewMessage'),
+    previewTemplateInfo: $('#previewTemplateInfo'),
+    btnShufflePreview: $('#btnShufflePreview'),
     btnCopyMessage: $('#btnCopyMessage'),
     btnSendFromPreview: $('#btnSendFromPreview'),
     modalConfirm: $('#modalConfirm'),
@@ -2307,11 +2434,47 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
 
   function renderModeSelector() {
     const modoAtual = state && state.config ? state.config.modoEnvio : 'seguro';
+    const abordagemAtual = state && state.config ? state.config.abordagem : 'auto';
     $$('.mode-btn', dom.modeSegmented).forEach((botao) => {
       const ativo = botao.dataset.mode === modoAtual;
       botao.classList.toggle('active', ativo);
       botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
     });
+    if (dom.legacyModeWrap) {
+      dom.legacyModeWrap.classList.toggle('is-inactive', abordagemAtual !== 'manual');
+    }
+  }
+
+  function renderApproachSelector() {
+    if (!state || !dom.approachSegmented) return;
+    const atual = state.config.abordagem || 'auto';
+    $$('.approach-btn', dom.approachSegmented).forEach((botao) => {
+      const ativo = botao.dataset.approach === atual;
+      botao.classList.toggle('active', ativo);
+      botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    if (dom.approachHint) {
+      dom.approachHint.textContent = APPROACH_HINTS[atual] || APPROACH_HINTS.auto;
+    }
+    if (dom.approachMeta) {
+      const banco = obterBancoTemplates();
+      if (!banco) {
+        dom.approachMeta.textContent = 'templates.js não carregado — usando os modelos manuais do nicho.';
+      } else {
+        const chaves = Object.keys(banco.nichos);
+        const totalTemplates = chaves.reduce((soma, chave) => soma + obterListaTemplates(chave).length, 0);
+        dom.approachMeta.textContent = `${totalTemplates} templates ativos em ${chaves.length} nichos (8 por nicho) — nunca repete o mesmo índice duas vezes seguidas.`;
+      }
+    }
+    if (dom.lastTemplateNotice) {
+      if (ultimoTemplateInfo) {
+        dom.lastTemplateNotice.hidden = false;
+        dom.lastTemplateNotice.textContent = `Último envio: Template #${formatarIndiceTemplate(ultimoTemplateInfo.indice)} de ${ultimoTemplateInfo.total} • ${ultimoTemplateInfo.estiloLabel} • ${ultimoTemplateInfo.empresa}`;
+      } else {
+        dom.lastTemplateNotice.hidden = true;
+        dom.lastTemplateNotice.textContent = '';
+      }
+    }
   }
 
   function renderSelectNichos() {
@@ -2487,6 +2650,9 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
               <button class="action-btn" type="button" data-action="preview" data-id="${idAttr}" title="Ver texto da mensagem">
                 <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Ver Texto</span>
               </button>
+              <button class="action-btn swap" type="button" data-action="swap" data-id="${idAttr}" title="Ver e sortear outra variação antes de abrir o WhatsApp">
+                <svg class="icon" aria-hidden="true"><use href="#i-restore"></use></svg><span>Trocar Texto / Preview</span>
+              </button>
               <button class="action-btn send" type="button" data-action="send" data-id="${idAttr}" title="Abrir conversa no WhatsApp">
                 <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>Enviar WhatsApp</span>
               </button>
@@ -2504,6 +2670,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
 
   function renderTudo() {
     renderModeSelector();
+    renderApproachSelector();
     renderSelectNichos();
     renderStats();
     renderTabela();
@@ -2795,16 +2962,21 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     }
   }
 
-  function interpolarMensagem(modelo, lead, nicho) {
+  function interpolarMensagem(modelo, lead, nicho, linkPadrao = '') {
     const base = typeof modelo === 'string' && modelo.trim() ? modelo : MENSAGEM_FALLBACK;
+    const empresa = lead && lead.empresa ? lead.empresa : 'sua empresa';
+    const cidade = lead && lead.cidade ? lead.cidade : DEFAULT_CITY;
+    const link = nicho && nicho.linkDemo ? nicho.linkDemo : (linkPadrao || '');
     return base
-      .replace(/\{empresa\}/gi, lead && lead.empresa ? lead.empresa : 'sua empresa')
-      .replace(/\{cidade\}/gi, lead && lead.cidade ? lead.cidade : DEFAULT_CITY)
-      .replace(/\{link_demo\}/gi, nicho && nicho.linkDemo ? nicho.linkDemo : '')
+      .replace(/\{nome\}/gi, () => empresa)
+      .replace(/\{empresa\}/gi, () => empresa)
+      .replace(/\{cidade\}/gi, () => cidade)
+      .replace(/\{link_demo\}/gi, () => link)
+      .replace(/\{link\}/gi, () => link)
       .trim();
   }
 
-  function gerarMensagemLead(lead, modo = null) {
+  function gerarMensagemLegada(lead, modo = null) {
     const nicho = obterNichoDoLead(lead);
     const modoFinal = modo === 'direto' || modo === 'seguro' ? modo : state.config.modoEnvio;
     const modelo = modoFinal === 'direto'
@@ -2813,12 +2985,160 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     return interpolarMensagem(modelo, lead, nicho);
   }
 
+  function gerarMensagemLead(lead, modo = null) {
+    return gerarMensagemLegada(lead, modo);
+  }
+
+  /* ---------- Motor de Rotação de Templates (templates.js) ---------- */
+  function formatarIndiceTemplate(indice) {
+    return String(Number(indice) + 1).padStart(2, '0');
+  }
+
+  function obterBancoTemplates() {
+    const banco = window.PROSPECTFLOW_TEMPLATES;
+    return banco && banco.nichos && typeof banco.nichos === 'object' ? banco : null;
+  }
+
+  function chaveTemplatesDoNicho(nicho) {
+    const banco = obterBancoTemplates();
+    if (!banco) return null;
+    const chaves = Object.keys(banco.nichos);
+    if (!chaves.length) return null;
+    if (nicho && banco.nichos[nicho.id]) return nicho.id;
+    if (nicho) {
+      const alvo = normalizarTexto(nicho.nome);
+      const porNome = chaves.find((chave) => {
+        const nomeChave = normalizarTexto(chave);
+        const nomeGrupo = normalizarTexto(banco.nichos[chave] && banco.nichos[chave].nome ? banco.nichos[chave].nome : '');
+        return Boolean(alvo) && (alvo === nomeChave || alvo === nomeGrupo || alvo.includes(nomeChave) || nomeChave.includes(alvo));
+      });
+      if (porNome) return porNome;
+      if (alvo.includes('barbearia') || alvo.includes('barbeiro')) return 'barbearia';
+      if (alvo.includes('estetica') || alvo.includes('automotiva')) return 'estetica-automotiva';
+      if (alvo.includes('hamburgueria') || alvo.includes('hamburguer') || alvo.includes('burger') || alvo.includes('lanche')) return 'hamburgueria-restaurante';
+    }
+    return banco.nichos[TEMPLATE_DEFAULT_KEY] ? TEMPLATE_DEFAULT_KEY : chaves[0];
+  }
+
+  function obterListaTemplates(chave) {
+    const banco = obterBancoTemplates();
+    if (!banco || !chave) return [];
+    const grupo = banco.nichos[chave];
+    if (!grupo || !Array.isArray(grupo.templates)) return [];
+    return grupo.templates.filter((template) => template && typeof template.texto === 'string' && template.texto.trim());
+  }
+
+  function rotuloEstiloTemplate(estilo) {
+    const banco = obterBancoTemplates();
+    if (banco && banco.estilos && typeof banco.estilos === 'object') {
+      if (typeof banco.estilos[estilo] === 'string') return banco.estilos[estilo];
+      if (banco.estilos[estilo] && typeof banco.estilos[estilo].nome === 'string') return banco.estilos[estilo].nome;
+    }
+    return TEMPLATE_STYLE_FALLBACK[estilo] || 'Variação';
+  }
+
+  function montarInfoTemplate(chave, indice, template, total, abordagem, nicho) {
+    const banco = obterBancoTemplates();
+    const grupo = banco && banco.nichos ? banco.nichos[chave] : null;
+    return {
+      chave,
+      indice,
+      numero: indice + 1,
+      total,
+      template,
+      estilo: template.estilo || 'curta',
+      estiloLabel: rotuloEstiloTemplate(template.estilo),
+      linkPadrao: template.linkPadrao || (grupo && grupo.linkPadrao) || '',
+      abordagem,
+      nicho
+    };
+  }
+
+  function selecaoAtualValida(lead) {
+    if (!lead || !state || !state.config) return null;
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual') return null;
+    const selecao = selecaoTemplatePorLead[lead.id];
+    if (!selecao) return null;
+    const nicho = obterNichoDoLead(lead);
+    const chave = chaveTemplatesDoNicho(nicho);
+    if (!chave || selecao.chave !== chave || selecao.abordagem !== abordagem) return null;
+    const lista = obterListaTemplates(chave);
+    const template = lista[selecao.indice];
+    if (!template) return null;
+    if (abordagem !== 'auto' && template.estilo !== abordagem) return null;
+    return montarInfoTemplate(chave, selecao.indice, template, lista.length, abordagem, nicho);
+  }
+
+  function sortearTemplate(lead, opcoes = {}) {
+    if (!lead || !obterBancoTemplates()) return null;
+    const nicho = obterNichoDoLead(lead);
+    const chave = chaveTemplatesDoNicho(nicho);
+    if (!chave) return null;
+    const lista = obterListaTemplates(chave);
+    if (!lista.length) return null;
+    const abordagem = opcoes.abordagem || state.config.abordagem || 'auto';
+    let pool = lista.map((template, indice) => ({ template, indice }));
+    if (abordagem !== 'auto') {
+      const filtrado = pool.filter((item) => item.template.estilo === abordagem);
+      if (filtrado.length) pool = filtrado;
+    }
+    const ultimo = state.config.ultimoTemplate ? state.config.ultimoTemplate[chave] : undefined;
+    const ultimoValido = Number.isInteger(ultimo) && ultimo >= 0 && ultimo < lista.length ? ultimo : null;
+    const selecao = selecaoTemplatePorLead[lead.id];
+    const selecaoValida = selecao && selecao.chave === chave && selecao.abordagem === abordagem ? selecao.indice : null;
+    const indiceAtual = Number.isInteger(opcoes.indiceAtual) ? opcoes.indiceAtual : null;
+    const obrigatorios = [];
+    const desejaveis = [];
+    if (opcoes.modoSorteio === 'trocar') {
+      // Ao trocar no preview, a prioridade é nunca mostrar a mesma variação atual.
+      if (indiceAtual != null) obrigatorios.push(indiceAtual);
+      if (!opcoes.ignorarUltimoEnvio && ultimoValido != null) desejaveis.push(ultimoValido);
+      if (selecaoValida != null) desejaveis.push(selecaoValida);
+    } else {
+      // Ao enviar, a prioridade é nunca repetir o último template enviado deste nicho.
+      if (!opcoes.ignorarUltimoEnvio && ultimoValido != null) obrigatorios.push(ultimoValido);
+      if (selecaoValida != null) desejaveis.push(selecaoValida);
+      if (indiceAtual != null) desejaveis.push(indiceAtual);
+    }
+    const tentativas = [
+      Array.from(new Set([...obrigatorios, ...desejaveis])),
+      Array.from(new Set(obrigatorios)),
+      []
+    ];
+    let candidatos = pool;
+    for (const bloqueados of tentativas) {
+      const bloqueio = new Set(bloqueados);
+      const disponiveis = pool.filter((item) => !bloqueio.has(item.indice));
+      if (disponiveis.length) {
+        candidatos = disponiveis;
+        break;
+      }
+    }
+    const escolhido = candidatos[Math.floor(Math.random() * candidatos.length)];
+    return montarInfoTemplate(chave, escolhido.indice, escolhido.template, lista.length, abordagem, nicho);
+  }
+
+  function registrarSelecaoTemplate(leadId, info) {
+    if (!leadId || !info) return;
+    selecaoTemplatePorLead[leadId] = {
+      chave: info.chave,
+      indice: info.indice,
+      abordagem: info.abordagem
+    };
+  }
+
+  function interpolarTemplate(info, lead) {
+    if (!info) return '';
+    return interpolarMensagem(info.template.texto, lead, info.nicho || obterNichoDoLead(lead), info.linkPadrao || '');
+  }
+
   function montarUrlWhatsApp(lead, mensagemFinal) {
     const numeroLimpo = formatarTelefoneWhatsApp(lead.telefone);
     return `https://api.whatsapp.com/send?phone=${numeroLimpo}&text=${encodeURIComponent(mensagemFinal)}`;
   }
 
-  function abrirWhatsAppDoLead(leadId) {
+  function abrirWhatsAppDoLead(leadId, opcoes = {}) {
     const lead = obterLeadPorId(leadId);
     if (!lead) {
       mostrarToast('Lead não encontrado. Atualize a página e tente novamente.', 'error');
@@ -2834,7 +3154,35 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       return;
     }
 
-    const mensagemFinal = gerarMensagemLead(lead);
+    const abordagem = state.config.abordagem || 'auto';
+    const bancoDisponivel = Boolean(obterBancoTemplates());
+    let templateInfo = null;
+    let mensagemFinal = '';
+
+    if (abordagem !== 'manual' && bancoDisponivel) {
+      if (opcoes.usarSelecaoAtual) {
+        templateInfo = selecaoAtualValida(lead);
+        if (!templateInfo && previewInfo && previewLeadId === lead.id && previewInfo.abordagem === abordagem) {
+          const nichoAtual = obterNichoDoLead(lead);
+          const chaveAtual = chaveTemplatesDoNicho(nichoAtual);
+          const listaAtual = obterListaTemplates(chaveAtual);
+          if (previewInfo.chave === chaveAtual && listaAtual[previewInfo.indice]) {
+            templateInfo = montarInfoTemplate(chaveAtual, previewInfo.indice, listaAtual[previewInfo.indice], listaAtual.length, abordagem, nichoAtual);
+          }
+        }
+      }
+      if (!templateInfo) {
+        templateInfo = sortearTemplate(lead, { modoSorteio: 'envio' });
+      }
+      if (templateInfo) {
+        registrarSelecaoTemplate(lead.id, templateInfo);
+        mensagemFinal = interpolarTemplate(templateInfo, lead);
+      }
+    }
+
+    if (!mensagemFinal) {
+      mensagemFinal = gerarMensagemLegada(lead);
+    }
     if (!mensagemFinal) {
       abrirAlerta('Mensagem vazia', 'Não há uma mensagem configurada para este nicho e modo de envio. Ajuste em “Editar Links & Textos”.');
       return;
@@ -2864,35 +3212,138 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     if (lead.status === 'pendente') {
       lead.status = 'enviado';
     }
+    if (templateInfo) {
+      if (!state.config.ultimoTemplate || typeof state.config.ultimoTemplate !== 'object') {
+        state.config.ultimoTemplate = {};
+      }
+      state.config.ultimoTemplate[templateInfo.chave] = templateInfo.indice;
+      ultimoTemplateInfo = {
+        chave: templateInfo.chave,
+        indice: templateInfo.indice,
+        total: templateInfo.total,
+        estiloLabel: templateInfo.estiloLabel,
+        empresa: lead.empresa
+      };
+    }
     const salvou = salvarEstado();
     if (!dom.modalPreview.hidden) fecharModal('modalPreview');
     renderTudo();
 
     const enviadosHoje = contarEnviadosHoje();
+    const avisoTemplate = templateInfo
+      ? `Template #${formatarIndiceTemplate(templateInfo.indice)} de ${templateInfo.total} enviado (${templateInfo.estiloLabel}). `
+      : '';
     if (enviadosHoje > DAILY_LIMIT) {
-      mostrarToast(`WhatsApp aberto. Você chegou a ${enviadosHoje} envios hoje — acima do limite seguro de ${DAILY_LIMIT}. Reduza o ritmo para proteger seu número.`, 'warning', 7000);
+      mostrarToast(`${avisoTemplate}WhatsApp aberto. Você chegou a ${enviadosHoje} envios hoje — acima do limite seguro de ${DAILY_LIMIT}. Reduza o ritmo para proteger seu número.`, 'warning', 7500);
     } else if (salvou) {
-      mostrarToast('WhatsApp aberto e data/hora do envio registrada.', 'success', 4300);
+      mostrarToast(templateInfo ? `${avisoTemplate}WhatsApp aberto e registro salvo.` : 'WhatsApp aberto e data/hora do envio registrada.', 'success', 4800);
     } else {
-      mostrarToast('WhatsApp aberto, mas não foi possível salvar o registro no navegador.', 'error', 6000);
+      mostrarToast(`${avisoTemplate}WhatsApp aberto, mas não foi possível salvar o registro no navegador.`, 'error', 6000);
     }
   }
 
-  function abrirPreviewLead(leadId) {
+  function montarPreviewInfoParaLead(lead, opcoes = {}) {
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      previewInfo = null;
+      return null;
+    }
+    const selecaoAtual = selecaoAtualValida(lead);
+    if (opcoes.sortear) {
+      const info = sortearTemplate(lead, {
+        modoSorteio: 'trocar',
+        indiceAtual: selecaoAtual ? selecaoAtual.indice : undefined
+      });
+      previewInfo = info || selecaoAtual || null;
+    } else if (selecaoAtual) {
+      previewInfo = selecaoAtual;
+    } else {
+      previewInfo = sortearTemplate(lead, { modoSorteio: 'envio' });
+    }
+    if (previewInfo) registrarSelecaoTemplate(lead.id, previewInfo);
+    return previewInfo;
+  }
+
+  function renderPreviewConteudo(lead) {
+    if (!lead) return;
+    const nicho = obterNichoDoLead(lead);
+    const nomeNicho = nicho ? nicho.nome : 'Geral / Outros';
+    const abordagem = state.config.abordagem || 'auto';
+    dom.previewEyebrow.textContent = `Prévia • ${nomeNicho}`;
+    dom.previewCompany.textContent = lead.empresa;
+    dom.previewPhone.textContent = formatarTelefoneExibicao(lead.telefone);
+    dom.previewNiche.textContent = nomeNicho;
+
+    const bancoDisponivel = Boolean(obterBancoTemplates());
+    if (abordagem === 'manual' || !bancoDisponivel) {
+      previewInfo = null;
+      previewTexto = gerarMensagemLegada(lead);
+      dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1º Contato Seguro (Sem Link)';
+      if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = true;
+      if (dom.previewTemplateInfo) {
+        dom.previewTemplateInfo.hidden = false;
+        dom.previewTemplateInfo.textContent = bancoDisponivel
+          ? 'Estilo Modelo do Nicho: usando o texto configurado em “Editar Links & Textos”.'
+          : 'templates.js não foi carregado; usando o modelo manual do nicho.';
+      }
+    } else {
+      if (!previewInfo) previewInfo = montarPreviewInfoParaLead(lead);
+      if (previewInfo) {
+        previewTexto = interpolarTemplate(previewInfo, lead);
+        dom.previewMode.textContent = `Template #${formatarIndiceTemplate(previewInfo.indice)} de ${previewInfo.total}`;
+        if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = false;
+        if (dom.previewTemplateInfo) {
+          dom.previewTemplateInfo.hidden = false;
+          dom.previewTemplateInfo.textContent = `${APPROACH_LABELS[previewInfo.abordagem] || APPROACH_LABELS.auto} • ${previewInfo.estiloLabel} • Use “Sortear Outra” para ver uma variação diferente antes de enviar.`;
+        }
+      } else {
+        previewInfo = null;
+        previewTexto = gerarMensagemLegada(lead);
+        dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1º Contato Seguro (Sem Link)';
+        if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = true;
+        if (dom.previewTemplateInfo) dom.previewTemplateInfo.hidden = true;
+      }
+    }
+    dom.previewMessage.textContent = previewTexto;
+  }
+
+  function abrirPreviewLead(leadId, opcoes = {}) {
     const lead = obterLeadPorId(leadId);
     if (!lead) {
       mostrarToast('Lead não encontrado. Atualize a página e tente novamente.', 'error');
       return;
     }
-    const nicho = obterNichoDoLead(lead);
     previewLeadId = lead.id;
-    dom.previewEyebrow.textContent = `Prévia • ${nicho ? nicho.nome : 'Geral / Outros'}`;
-    dom.previewCompany.textContent = lead.empresa;
-    dom.previewPhone.textContent = formatarTelefoneExibicao(lead.telefone);
-    dom.previewNiche.textContent = nicho ? nicho.nome : 'Geral / Outros';
-    dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1º Contato Seguro (Sem Link)';
-    dom.previewMessage.textContent = gerarMensagemLead(lead);
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      previewInfo = null;
+    } else {
+      montarPreviewInfoParaLead(lead, { sortear: Boolean(opcoes.sortear) });
+    }
+    renderPreviewConteudo(lead);
     abrirModal('modalPreview', { focus: dom.btnSendFromPreview });
+  }
+
+  function sortearPreviewAtual() {
+    const lead = previewLeadId ? obterLeadPorId(previewLeadId) : null;
+    if (!lead) {
+      mostrarToast('Não foi possível localizar o lead para sortear outra variação.', 'error');
+      return;
+    }
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      mostrarToast('O sorteio fica disponível nos estilos de rotação. No Modelo do Nicho, edite o texto em “Editar Links & Textos”.', 'info', 5000);
+      return;
+    }
+    const indiceAtual = previewInfo ? previewInfo.indice : undefined;
+    const novo = sortearTemplate(lead, { modoSorteio: 'trocar', indiceAtual });
+    if (!novo) {
+      mostrarToast('Não há variações disponíveis para este nicho.', 'warning', 4200);
+      return;
+    }
+    previewInfo = novo;
+    registrarSelecaoTemplate(lead.id, novo);
+    renderPreviewConteudo(lead);
   }
 
   async function copiarParaAreaDeTransferencia(texto) {
@@ -2930,7 +3381,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       mostrarToast('Não foi possível localizar o lead para copiar a mensagem.', 'error');
       return;
     }
-    const texto = gerarMensagemLead(lead);
+    const texto = previewTexto || gerarMensagemLegada(lead);
     const copiou = await copiarParaAreaDeTransferencia(texto);
     if (copiou) {
       mostrarToast('Mensagem copiada para a área de transferência.', 'success', 3200);
@@ -2941,12 +3392,35 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
 
   function alterarModoEnvio(modo) {
     if (modo !== 'seguro' && modo !== 'direto') return;
-    if (state.config.modoEnvio === modo) return;
+    if (state.config.modoEnvio === modo && state.config.abordagem === 'manual') return;
     state.config.modoEnvio = modo;
+    const mudouAbordagem = state.config.abordagem !== 'manual';
+    if (mudouAbordagem) {
+      state.config.abordagem = 'manual';
+    }
     const salvou = salvarEstado();
     renderModeSelector();
-    if (salvou) {
+    renderApproachSelector();
+    if (mudouAbordagem) {
+      mostrarToast(`Modo alterado para ${MODE_LABELS[modo]}. Estilo ativado: Modelo do Nicho.`, 'info', 4200);
+    } else if (salvou) {
       mostrarToast(`Modo alterado para ${MODE_LABELS[modo]}.`, 'info', 3400);
+    }
+  }
+
+  function alterarAbordagem(abordagem) {
+    if (!APPROACH_VALUES.includes(abordagem)) return;
+    if ((state.config.abordagem || 'auto') === abordagem) return;
+    state.config.abordagem = abordagem;
+    const salvou = salvarEstado();
+    renderModeSelector();
+    renderApproachSelector();
+    if (abordagem !== 'manual' && !obterBancoTemplates()) {
+      mostrarToast('templates.js não foi carregado. O envio continuará usando o modelo manual do nicho.', 'warning', 5200);
+      return;
+    }
+    if (salvou) {
+      mostrarToast(`Estilo de abordagem: ${APPROACH_LABELS[abordagem]}.`, 'info', 3600);
     }
   }
 
@@ -3605,6 +4079,10 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
         fecharModal('modalRestore');
         pendingRestore = null;
         previewLeadId = null;
+        previewInfo = null;
+        previewTexto = '';
+        selecaoTemplatePorLead = {};
+        ultimoTemplateInfo = null;
         renderTudo();
         const verbo = state.leads.length === 1 ? 'substituiu' : 'substituíram';
         mostrarToast(`Backup restaurado: ${state.leads.length} lead${state.leads.length === 1 ? '' : 's'} ${verbo} a base anterior.`, 'success', 6000);
@@ -3636,6 +4114,7 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
     const acao = botao.dataset.action;
     if (!id) return;
     if (acao === 'preview') abrirPreviewLead(id);
+    else if (acao === 'swap') abrirPreviewLead(id, { sortear: true });
     else if (acao === 'send') abrirWhatsAppDoLead(id);
     else if (acao === 'edit') abrirFormularioLead(id);
     else if (acao === 'delete') solicitarExclusaoLead(id);
@@ -3710,6 +4189,11 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       if (botao) alterarModoEnvio(botao.dataset.mode);
     });
 
+    dom.approachSegmented.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('.approach-btn');
+      if (botao) alterarAbordagem(botao.dataset.approach);
+    });
+
     dom.leadForm.addEventListener('submit', salvarLeadFormulario);
     dom.btnSaveLead.addEventListener('click', salvarLeadFormulario);
     dom.leadForm.addEventListener('keydown', (evento) => {
@@ -3737,9 +4221,10 @@ Burger House; 19 97777-4321; Hamburgueria; Limeira</pre>
       if (botao) exportarCsv(botao.dataset.export);
     });
 
+    dom.btnShufflePreview.addEventListener('click', sortearPreviewAtual);
     dom.btnCopyMessage.addEventListener('click', copiarMensagemPreview);
     dom.btnSendFromPreview.addEventListener('click', () => {
-      if (previewLeadId) abrirWhatsAppDoLead(previewLeadId);
+      if (previewLeadId) abrirWhatsAppDoLead(previewLeadId, { usarSelecaoAtual: true });
     });
 
     dom.btnConfirmAction.addEventListener('click', () => {

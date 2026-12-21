@@ -17,15 +17,32 @@
   };
 
   const STATUS_VALUES = Object.keys(STATUS_LABELS);
-  const MODE_LABELS = { seguro: '1Âº Contato Seguro (Sem Link)', direto: 'Proposta Direta (Com Link)' };
+  const MODE_LABELS = { seguro: '1º Contato Seguro (Sem Link)', direto: 'Proposta Direta (Com Link)' };
+  const APPROACH_LABELS = {
+    auto: 'Rotação Automática (Anti-Bloqueio)',
+    curta: 'Curtas e Diretas',
+    dor: 'Focada em Dor',
+    portfolio: 'Portfólio Local (48h)',
+    manual: 'Modelo do Nicho'
+  };
+  const APPROACH_VALUES = Object.keys(APPROACH_LABELS);
+  const APPROACH_HINTS = {
+    auto: 'Sorteia uma variação diferente a cada envio, sem repetir a anterior.',
+    curta: 'Somente variações curtas e diretas, de 3 a 4 linhas.',
+    dor: 'Variações focadas na dor do negócio e na solução.',
+    portfolio: 'Variações de portfólio local com entrega em 48h.',
+    manual: 'Usa os textos de “Editar Links & Textos” conforme o Modo de envio.'
+  };
+  const TEMPLATE_STYLE_FALLBACK = { curta: 'Curta e Direta', dor: 'Focada em Dor', portfolio: 'Portfólio Local (48h)' };
+  const TEMPLATE_DEFAULT_KEY = 'geral-outros';
 
   const PRESET_NICHES = [
     {
       id: 'estetica-automotiva',
-      nome: 'EstÃ©tica Automotiva',
+      nome: 'Estética Automotiva',
       linkDemo: 'https://kronos-opencode.vercel.app/',
-      mensagemComLink: 'Opa, tudo certo com a equipe da {empresa}? Vi o trabalho de vocÃªs aqui em {cidade}. Desenvolvi um modelo de site profissional para estÃ©tica automotiva que calcula o orÃ§amento na hora pelo porte do carro (hatch, sedan, SUV) e manda o agendamento pronto no WhatsApp: {link_demo} â€” Consigo personalizar com as fotos, preÃ§os e serviÃ§os de vocÃªs ainda essa semana. O que acharam do modelo?',
-      mensagemSegura: 'Opa, tudo certo com a equipe da {empresa}? Vi o trabalho de vocÃªs aqui em {cidade} e montei um modelo de site exclusivo para estÃ©tica automotiva (com calculadora de orÃ§amento por porte do carro). Posso mandar o link aqui pra vocÃªs darem uma olhada sem compromisso?',
+      mensagemComLink: 'Opa, tudo certo com a equipe da {empresa}? Vi o trabalho de vocês aqui em {cidade}. Desenvolvi um modelo de site profissional para estética automotiva que calcula o orçamento na hora pelo porte do carro (hatch, sedan, SUV) e manda o agendamento pronto no WhatsApp: {link_demo} — Consigo personalizar com as fotos, preços e serviços de vocês ainda essa semana. O que acharam do modelo?',
+      mensagemSegura: 'Opa, tudo certo com a equipe da {empresa}? Vi o trabalho de vocês aqui em {cidade} e montei um modelo de site exclusivo para estética automotiva (com calculadora de orçamento por porte do carro). Posso mandar o link aqui pra vocês darem uma olhada sem compromisso?',
       palavrasChave: ['estetica', 'automotiva', 'lavagem', 'polimento', 'vitrificacao', 'detail', 'detailer', 'oficina', 'carros'],
       personalizado: false
     },
@@ -33,8 +50,8 @@
       id: 'barbearia',
       nome: 'Barbearia',
       linkDemo: 'https://barbearia-eta-two.vercel.app/',
-      mensagemComLink: 'Fala pessoal da {empresa}, tudo bem? Vi o trabalho de vocÃªs aqui em {cidade}. Criei um modelo de site exclusivo para barbearias com tabela de cortes, clube VIP e agendamento online que jÃ¡ gera o comprovante pronto pro WhatsApp (passa bem mais credibilidade que sÃ³ link na bio): {link_demo} â€” Estou fechando alguns projetos novos na regiÃ£o com condiÃ§Ã£o especial de portfÃ³lio. Faz sentido ter um desses pra {empresa}?',
-      mensagemSegura: 'Fala pessoal da {empresa}, tudo bem? Vi o trabalho de vocÃªs aqui em {cidade} e montei um modelo de site exclusivo para barbearia com agendamento online que jÃ¡ manda o comprovante pronto no WhatsApp. Posso te mandar o link aqui pra vocÃª ver como ficou?',
+      mensagemComLink: 'Fala pessoal da {empresa}, tudo bem? Vi o trabalho de vocês aqui em {cidade}. Criei um modelo de site exclusivo para barbearias com tabela de cortes, clube VIP e agendamento online que já gera o comprovante pronto pro WhatsApp (passa bem mais credibilidade que só link na bio): {link_demo} — Estou fechando alguns projetos novos na região com condição especial de portfólio. Faz sentido ter um desses pra {empresa}?',
+      mensagemSegura: 'Fala pessoal da {empresa}, tudo bem? Vi o trabalho de vocês aqui em {cidade} e montei um modelo de site exclusivo para barbearia com agendamento online que já manda o comprovante pronto no WhatsApp. Posso te mandar o link aqui pra você ver como ficou?',
       palavrasChave: ['barbearia', 'barbeiro', 'barba', 'corte masculino', 'visagismo', 'salao masculino'],
       personalizado: false
     },
@@ -42,8 +59,8 @@
       id: 'hamburgueria-restaurante',
       nome: 'Hamburgueria / Restaurante',
       linkDemo: 'https://lanche-hamburgueria-ecru.vercel.app/',
-      mensagemComLink: 'Opa, tudo certo com o pessoal da {empresa}? Vi vocÃªs aqui em {cidade} e notei que ainda nÃ£o tÃªm um site prÃ³prio para pedidos diretos. Montei um modelo de cardÃ¡pio digital onde o cliente escolhe o lanche, calcula entrega ou retirada, informa o troco e a comanda jÃ¡ chega mastigada no WhatsApp de vocÃªs, sem pagar taxas de aplicativo: {link_demo} â€” Se curtir, consigo adaptar com a logo e os lanches de vocÃªs com um valor bem acessÃ­vel essa semana!',
-      mensagemSegura: 'Opa, tudo certo com o pessoal da {empresa}? Vi vocÃªs aqui em {cidade} e montei um modelo de cardÃ¡pio digital onde o cliente monta o lanche, escolhe entrega ou retirada e o pedido jÃ¡ chega pronto no WhatsApp de vocÃªs, sem taxas de aplicativo. Posso mandar o link aqui pra vocÃªs darem uma olhada?',
+      mensagemComLink: 'Opa, tudo certo com o pessoal da {empresa}? Vi vocês aqui em {cidade} e notei que ainda não têm um site próprio para pedidos diretos. Montei um modelo de cardápio digital onde o cliente escolhe o lanche, calcula entrega ou retirada, informa o troco e a comanda já chega mastigada no WhatsApp de vocês, sem pagar taxas de aplicativo: {link_demo} — Se curtir, consigo adaptar com a logo e os lanches de vocês com um valor bem acessível essa semana!',
+      mensagemSegura: 'Opa, tudo certo com o pessoal da {empresa}? Vi vocês aqui em {cidade} e montei um modelo de cardápio digital onde o cliente monta o lanche, escolhe entrega ou retirada e o pedido já chega pronto no WhatsApp de vocês, sem taxas de aplicativo. Posso mandar o link aqui pra vocês darem uma olhada?',
       palavrasChave: ['hamburgueria', 'hamburguer', 'burger', 'restaurante', 'lanchonete', 'pizzaria', 'pizza', 'cafeteria', 'padaria', 'sushi', 'comida', 'food', 'delivery'],
       personalizado: false
     },
@@ -51,8 +68,8 @@
       id: 'geral-outros',
       nome: 'Geral / Outros',
       linkDemo: 'https://kauahenriquedev.vercel.app/',
-      mensagemComLink: 'OlÃ¡, equipe da {empresa}! Vi o perfil de vocÃªs aqui em {cidade} e notei que ainda nÃ£o tÃªm um site prÃ³prio. Trabalho criando sites rÃ¡pidos e profissionais para negÃ³cios locais passarem mais confianÃ§a no Google e fecharem mais clientes direto no WhatsApp. Olha alguns exemplos do meu trabalho: {link_demo} â€” Se tiverem interesse, posso montar uma prÃ©via para a {empresa} sem compromisso!',
-      mensagemSegura: 'OlÃ¡, equipe da {empresa}! Vi o perfil de vocÃªs aqui em {cidade} e trabalho criando sites rÃ¡pidos para negÃ³cios locais fecharem mais clientes direto no WhatsApp. Posso te mandar um exemplo rÃ¡pido do meu trabalho aqui sem compromisso?',
+      mensagemComLink: 'Olá, equipe da {empresa}! Vi o perfil de vocês aqui em {cidade} e notei que ainda não têm um site próprio. Trabalho criando sites rápidos e profissionais para negócios locais passarem mais confiança no Google e fecharem mais clientes direto no WhatsApp. Olha alguns exemplos do meu trabalho: {link_demo} — Se tiverem interesse, posso montar uma prévia para a {empresa} sem compromisso!',
+      mensagemSegura: 'Olá, equipe da {empresa}! Vi o perfil de vocês aqui em {cidade} e trabalho criando sites rápidos para negócios locais fecharem mais clientes direto no WhatsApp. Posso te mandar um exemplo rápido do meu trabalho aqui sem compromisso?',
       palavrasChave: ['geral', 'outros', 'outro', 'diversos'],
       personalizado: false
     }
@@ -60,11 +77,11 @@
 
   const CUSTOM_NICHE = {
     linkDemo: 'https://kauahenriquedev.vercel.app/',
-    mensagemComLink: 'OlÃ¡, equipe da {empresa}! Vi o trabalho de vocÃªs aqui em {cidade}. Desenvolvo sites profissionais para negÃ³cios locais e tenho um modelo que pode valorizar ainda mais a presenÃ§a digital de vocÃªs: {link_demo} â€” Posso personalizar para a {empresa} sem compromisso. O que acharam?',
-    mensagemSegura: 'OlÃ¡, equipe da {empresa}! Vi o trabalho de vocÃªs aqui em {cidade} e trabalho criando sites rÃ¡pidos para negÃ³cios locais fecharem mais clientes direto no WhatsApp. Posso mandar um exemplo rÃ¡pido do meu trabalho aqui sem compromisso?'
+    mensagemComLink: 'Olá, equipe da {empresa}! Vi o trabalho de vocês aqui em {cidade}. Desenvolvo sites profissionais para negócios locais e tenho um modelo que pode valorizar ainda mais a presença digital de vocês: {link_demo} — Posso personalizar para a {empresa} sem compromisso. O que acharam?',
+    mensagemSegura: 'Olá, equipe da {empresa}! Vi o trabalho de vocês aqui em {cidade} e trabalho criando sites rápidos para negócios locais fecharem mais clientes direto no WhatsApp. Posso mandar um exemplo rápido do meu trabalho aqui sem compromisso?'
   };
 
-  const MENSAGEM_FALLBACK = 'OlÃ¡, equipe da {empresa}! Vi o trabalho de vocÃªs aqui em {cidade} e gostaria de apresentar uma ideia de site profissional para o negÃ³cio de vocÃªs. Posso mandar mais detalhes sem compromisso?';
+  const MENSAGEM_FALLBACK = 'Olá, equipe da {empresa}! Vi o trabalho de vocês aqui em {cidade} e gostaria de apresentar uma ideia de site profissional para o negócio de vocês. Posso mandar mais detalhes sem compromisso?';
 
   let state = null;
   let storageAvailable = true;
@@ -72,6 +89,10 @@
   let corruptedStorageFound = false;
   let confirmCallback = null;
   let previewLeadId = null;
+  let previewInfo = null;
+  let previewTexto = '';
+  let selecaoTemplatePorLead = {};
+  let ultimoTemplateInfo = null;
   let pendingRestore = null;
   let nichosDraft = null;
   let lastFocusedElement = null;
@@ -115,8 +136,8 @@
   }
 
   /**
-   * SanitizaÃ§Ã£o oficial dos nÃºmeros de WhatsApp.
-   * Remove nÃ£o dÃ­gitos, remove o zero inicial e adiciona 55 em nÃºmeros locais.
+   * Sanitização oficial dos números de WhatsApp.
+   * Remove não dígitos, remove o zero inicial e adiciona 55 em números locais.
    */
   function formatarTelefoneWhatsApp(telefone) {
     let digitos = String(telefone == null ? '' : telefone).replace(/\D/g, '');
@@ -137,7 +158,7 @@
   function formatarTelefoneExibicao(telefone) {
     const numero = formatarTelefoneWhatsApp(telefone);
     if (numero.length !== 12 && numero.length !== 13) {
-      return String(telefone == null ? '' : telefone).trim() || 'â€”';
+      return String(telefone == null ? '' : telefone).trim() || '—';
     }
     const local = numero.slice(2);
     if (local.length === 11) {
@@ -199,7 +220,7 @@
         palavrasChave: [...nicho.palavrasChave]
       })),
       leads: [],
-      config: { modoEnvio: 'seguro' },
+      config: { modoEnvio: 'seguro', abordagem: 'auto', ultimoTemplate: {} },
       criadoEm: agora,
       atualizadoEm: agora
     };
@@ -229,7 +250,7 @@
       schemaVersion: APP_VERSION,
       nichos: [],
       leads: [],
-      config: { modoEnvio: 'seguro' },
+      config: { modoEnvio: 'seguro', abordagem: 'auto', ultimoTemplate: {} },
       criadoEm: padrao.criadoEm,
       atualizadoEm: new Date().toISOString()
     };
@@ -296,6 +317,20 @@
       resultado.config.modoEnvio = origem.config.modoEnvio;
     } else if (origem.modoEnvio === 'seguro' || origem.modoEnvio === 'direto') {
       resultado.config.modoEnvio = origem.modoEnvio;
+    }
+    if (origem.config && typeof origem.config === 'object' && APPROACH_VALUES.includes(origem.config.abordagem)) {
+      resultado.config.abordagem = origem.config.abordagem;
+    }
+    const ultimoOrigem = origem.config && typeof origem.config === 'object' && origem.config.ultimoTemplate && typeof origem.config.ultimoTemplate === 'object'
+      ? origem.config.ultimoTemplate
+      : null;
+    if (ultimoOrigem) {
+      Object.keys(ultimoOrigem).forEach((chave) => {
+        const valor = ultimoOrigem[chave];
+        if (Number.isInteger(valor) && valor >= 0 && valor < 100) {
+          resultado.config.ultimoTemplate[chave] = valor;
+        }
+      });
     }
 
     const nichosPorId = new Map(resultado.nichos.map((nicho) => [nicho.id, nicho]));
@@ -389,10 +424,10 @@
     const resultado = gravarJsonLocalStorage(STORAGE_KEY, state);
     if (!resultado.ok) {
       storageAvailable = false;
-      storageBannerReason = 'NÃ£o foi possÃ­vel salvar no navegador. Exporte um backup para nÃ£o perder os dados.';
+      storageBannerReason = 'Não foi possível salvar no navegador. Exporte um backup para não perder os dados.';
       atualizarBannerArmazenamento();
       if (!silencioso) {
-        mostrarToast('NÃ£o foi possÃ­vel salvar no armazenamento local. Use â€œSalvar Backup (.JSON)â€.', 'error', 6500);
+        mostrarToast('Não foi possível salvar no armazenamento local. Use “Salvar Backup (.JSON)”.', 'error', 6500);
       }
       return false;
     }
@@ -407,7 +442,7 @@
   function carregarEstadoInicial() {
     storageAvailable = testarArmazenamento();
     if (!storageAvailable) {
-      storageBannerReason = 'O armazenamento local estÃ¡ bloqueado neste navegador. Use o backup JSON para preservar os dados.';
+      storageBannerReason = 'O armazenamento local está bloqueado neste navegador. Use o backup JSON para preservar os dados.';
       return criarEstadoPadrao();
     }
     const leitura = lerJsonLocalStorage(STORAGE_KEY);
@@ -419,17 +454,22 @@
           window.localStorage.setItem(`${CORRUPT_BACKUP_PREFIX}${Date.now()}`, bruto);
         }
       } catch (error) {
-        console.error('ProspectFlow: nÃ£o foi possÃ­vel preservar a cÃ³pia corrompida.', error);
+        console.error('ProspectFlow: não foi possível preservar a cópia corrompida.', error);
       }
-      storageBannerReason = 'A base local estava corrompida. Uma cÃ³pia de seguranÃ§a foi preservada e o painel iniciou vazio.';
-      return criarEstadoPadrao();
+      const padraoRecuperado = criarEstadoPadrao();
+      const gravacaoRecuperada = gravarJsonLocalStorage(STORAGE_KEY, padraoRecuperado);
+      if (!gravacaoRecuperada.ok) {
+        storageAvailable = false;
+      }
+      storageBannerReason = 'A base local estava corrompida. Uma cópia de segurança foi preservada e o painel iniciou vazio.';
+      return padraoRecuperado;
     }
     if (leitura.vazio) {
       const padrao = criarEstadoPadrao();
       const gravacao = gravarJsonLocalStorage(STORAGE_KEY, padrao);
       if (!gravacao.ok) {
         storageAvailable = false;
-        storageBannerReason = 'NÃ£o foi possÃ­vel inicializar o armazenamento local. Exporte um backup ao terminar.';
+        storageBannerReason = 'Não foi possível inicializar o armazenamento local. Exporte um backup ao terminar.';
       }
       return padrao;
     }
@@ -438,7 +478,7 @@
     } catch (error) {
       console.error('ProspectFlow: base em formato inesperado.', error);
       corruptedStorageFound = true;
-      storageBannerReason = 'Os dados locais estavam em um formato inesperado. O painel iniciou com os modelos padrÃ£o.';
+      storageBannerReason = 'Os dados locais estavam em um formato inesperado. O painel iniciou com os modelos padrão.';
       return criarEstadoPadrao();
     }
   }
@@ -454,6 +494,11 @@
     statRespondeu: $('#statRespondeu'),
     statFechados: $('#statFechados'),
     modeSegmented: $('#modeSegmented'),
+    legacyModeWrap: $('#legacyModeWrap'),
+    approachSegmented: $('#approachSegmented'),
+    approachHint: $('#approachHint'),
+    approachMeta: $('#approachMeta'),
+    lastTemplateNotice: $('#lastTemplateNotice'),
     btnOpenCsv: $('#btnOpenCsv'),
     btnNewLead: $('#btnNewLead'),
     btnImport: $('#btnImport'),
@@ -496,6 +541,7 @@
     btnAddNiche: $('#btnAddNiche'),
     nichesFormAlert: $('#nichesFormAlert'),
     nichesSaveStatus: $('#nichesSaveStatus'),
+    btnSaveNiches: $('#btnSaveNiches'),
     modalCsv: $('#modalCsv'),
     exportAllCount: $('#exportAllCount'),
     exportWorkedCount: $('#exportWorkedCount'),
@@ -507,12 +553,15 @@
     previewNiche: $('#previewNiche'),
     previewMode: $('#previewMode'),
     previewMessage: $('#previewMessage'),
+    previewTemplateInfo: $('#previewTemplateInfo'),
+    btnShufflePreview: $('#btnShufflePreview'),
     btnCopyMessage: $('#btnCopyMessage'),
     btnSendFromPreview: $('#btnSendFromPreview'),
     modalConfirm: $('#modalConfirm'),
     confirmEyebrow: $('#confirmEyebrow'),
     confirmTitle: $('#confirmTitle'),
     confirmMessage: $('#confirmMessage'),
+    btnCancelConfirm: $('#btnCancelConfirm'),
     btnConfirmAction: $('#btnConfirmAction'),
     modalRestore: $('#modalRestore'),
     restoreSummary: $('#restoreSummary'),
@@ -584,7 +633,7 @@
     dom.dailyWarning.hidden = !acimaDoLimite;
     dom.statHojeCard.classList.toggle('warning', acimaDoLimite);
     dom.statHojeCard.title = acimaDoLimite
-      ? `VocÃª jÃ¡ registrou ${enviadosHoje} envios hoje. O limite seguro Ã© ${DAILY_LIMIT}.`
+      ? `Você já registrou ${enviadosHoje} envios hoje. O limite seguro é ${DAILY_LIMIT}.`
       : '';
 
     dom.exportAllCount.textContent = String(total);
@@ -593,11 +642,47 @@
 
   function renderModeSelector() {
     const modoAtual = state && state.config ? state.config.modoEnvio : 'seguro';
+    const abordagemAtual = state && state.config ? state.config.abordagem : 'auto';
     $$('.mode-btn', dom.modeSegmented).forEach((botao) => {
       const ativo = botao.dataset.mode === modoAtual;
       botao.classList.toggle('active', ativo);
       botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
     });
+    if (dom.legacyModeWrap) {
+      dom.legacyModeWrap.classList.toggle('is-inactive', abordagemAtual !== 'manual');
+    }
+  }
+
+  function renderApproachSelector() {
+    if (!state || !dom.approachSegmented) return;
+    const atual = state.config.abordagem || 'auto';
+    $$('.approach-btn', dom.approachSegmented).forEach((botao) => {
+      const ativo = botao.dataset.approach === atual;
+      botao.classList.toggle('active', ativo);
+      botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    if (dom.approachHint) {
+      dom.approachHint.textContent = APPROACH_HINTS[atual] || APPROACH_HINTS.auto;
+    }
+    if (dom.approachMeta) {
+      const banco = obterBancoTemplates();
+      if (!banco) {
+        dom.approachMeta.textContent = 'templates.js não carregado — usando os modelos manuais do nicho.';
+      } else {
+        const chaves = Object.keys(banco.nichos);
+        const totalTemplates = chaves.reduce((soma, chave) => soma + obterListaTemplates(chave).length, 0);
+        dom.approachMeta.textContent = `${totalTemplates} templates ativos em ${chaves.length} nichos (8 por nicho) — nunca repete o mesmo índice duas vezes seguidas.`;
+      }
+    }
+    if (dom.lastTemplateNotice) {
+      if (ultimoTemplateInfo) {
+        dom.lastTemplateNotice.hidden = false;
+        dom.lastTemplateNotice.textContent = `Último envio: Template #${formatarIndiceTemplate(ultimoTemplateInfo.indice)} de ${ultimoTemplateInfo.total} • ${ultimoTemplateInfo.estiloLabel} • ${ultimoTemplateInfo.empresa}`;
+      } else {
+        dom.lastTemplateNotice.hidden = true;
+        dom.lastTemplateNotice.textContent = '';
+      }
+    }
   }
 
   function renderSelectNichos() {
@@ -675,8 +760,8 @@
     if (total === 0) {
       dom.emptyState.innerHTML = `
         <div class="empty-art"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg></div>
-        <h3>Sua base estÃ¡ pronta para comeÃ§ar</h3>
-        <p>Cadastre o primeiro lead ou importe uma lista pronta. Tudo fica salvo permanentemente neste navegador, dia apÃ³s dia.</p>
+        <h3>Sua base está pronta para começar</h3>
+        <p>Cadastre o primeiro lead ou importe uma lista pronta. Tudo fica salvo permanentemente neste navegador, dia após dia.</p>
         <div class="empty-actions">
           <button class="btn btn-primary" type="button" data-empty-action="new-lead">
             <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
@@ -694,7 +779,7 @@
     dom.emptyState.innerHTML = `
       <div class="empty-art"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></div>
       <h3>Nenhum lead encontrado</h3>
-      <p>${temFiltro ? 'Tente ajustar a busca ou remover os filtros ativos para ver outros registros.' : 'Ainda nÃ£o hÃ¡ registros para exibir.'}</p>
+      <p>${temFiltro ? 'Tente ajustar a busca ou remover os filtros ativos para ver outros registros.' : 'Ainda não há registros para exibir.'}</p>
       ${temFiltro ? '<button class="empty-filter-reset" type="button" data-empty-action="clear-filters">Limpar filtros</button>' : ''}`;
   }
 
@@ -709,7 +794,7 @@
     if (total === 0) {
       dom.leadsSummary.textContent = 'Nenhum lead cadastrado ainda.';
     } else if (temFiltro) {
-      dom.leadsSummary.textContent = `${filtrados.length} de ${total} lead${total === 1 ? '' : 's'} apÃ³s os filtros.`;
+      dom.leadsSummary.textContent = `${filtrados.length} de ${total} lead${total === 1 ? '' : 's'} após os filtros.`;
     } else {
       dom.leadsSummary.textContent = `${total} lead${total === 1 ? '' : 's'} na base acumulada.`;
     }
@@ -728,7 +813,7 @@
       const idAttr = escaparHTML(lead.id);
       const envioHtml = lead.dataEnvio
         ? `<strong>${escaparHTML(formatarDataHora(lead.dataEnvio))}</strong><small>Envio registrado</small>`
-        : '<span class="never">NÃ£o enviado</span><small>Aguardando contato</small>';
+        : '<span class="never">Não enviado</span><small>Aguardando contato</small>';
       const presencaBadge = lead.semSite
         ? '<span class="badge badge-no-site">SEM SITE</span>'
         : '<span class="badge badge-has-site">TEM SITE</span>';
@@ -756,9 +841,9 @@
           <td class="cell-send" data-label="Envio">
             <div class="send-time">${envioHtml}</div>
           </td>
-          <td class="cell-obs" data-label="ObservaÃ§Ã£o rÃ¡pida">
+          <td class="cell-obs" data-label="Observação rápida">
             <div class="obs-cell">
-              <input class="quick-obs" type="text" maxlength="1000" data-action="obs" data-id="${idAttr}" value="${escaparHTML(lead.observacao)}" placeholder="Adicionar observaÃ§Ã£o..." aria-label="ObservaÃ§Ã£o rÃ¡pida de ${empresaAttr}">
+              <input class="quick-obs" type="text" maxlength="1000" data-action="obs" data-id="${idAttr}" value="${escaparHTML(lead.observacao)}" placeholder="Adicionar observação..." aria-label="Observação rápida de ${empresaAttr}">
             </div>
           </td>
           <td class="cell-status" data-label="Status">
@@ -768,10 +853,13 @@
               </select>
             </div>
           </td>
-          <td class="cell-actions" data-label="AÃ§Ãµes">
+          <td class="cell-actions" data-label="Ações">
             <div class="row-actions">
               <button class="action-btn" type="button" data-action="preview" data-id="${idAttr}" title="Ver texto da mensagem">
                 <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Ver Texto</span>
+              </button>
+              <button class="action-btn swap" type="button" data-action="swap" data-id="${idAttr}" title="Ver e sortear outra variação antes de abrir o WhatsApp">
+                <svg class="icon" aria-hidden="true"><use href="#i-restore"></use></svg><span>Trocar Texto / Preview</span>
               </button>
               <button class="action-btn send" type="button" data-action="send" data-id="${idAttr}" title="Abrir conversa no WhatsApp">
                 <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>Enviar WhatsApp</span>
@@ -790,6 +878,7 @@
 
   function renderTudo() {
     renderModeSelector();
+    renderApproachSelector();
     renderSelectNichos();
     renderStats();
     renderTabela();
@@ -907,7 +996,7 @@
   }
 
   function prepararModalConfirmacao(opcoes = {}) {
-    dom.confirmEyebrow.textContent = opcoes.eyebrow || 'ConfirmaÃ§Ã£o';
+    dom.confirmEyebrow.textContent = opcoes.eyebrow || 'Confirmação';
     dom.confirmTitle.textContent = opcoes.title || 'Tem certeza?';
     dom.confirmMessage.textContent = opcoes.message || '';
     dom.btnCancelConfirm.hidden = opcoes.showCancel === false;
@@ -919,7 +1008,7 @@
 
   function abrirAlerta(titulo, mensagem) {
     prepararModalConfirmacao({
-      eyebrow: 'AtenÃ§Ã£o',
+      eyebrow: 'Atenção',
       title: titulo,
       message: mensagem,
       confirmLabel: 'Entendi',
@@ -947,7 +1036,7 @@
       dom.leadModalEyebrow.textContent = 'Atualizar cadastro';
       dom.leadModalTitle.textContent = 'Editar Lead';
       const span = dom.btnSaveLead.querySelector('span');
-      if (span) span.textContent = 'Salvar AlteraÃ§Ãµes';
+      if (span) span.textContent = 'Salvar Alterações';
       abrirModal('modalLead', { focus: dom.leadEmpresa });
       return;
     }
@@ -978,7 +1067,7 @@
   }
 
   function salvarLeadFormulario(evento) {
-    evento.preventDefault();
+    if (evento && typeof evento.preventDefault === 'function') evento.preventDefault();
     esconderAlerta(dom.leadFormAlert);
     const idExistente = dom.leadId.value.trim();
     const empresa = dom.leadEmpresa.value.trim().replace(/\s+/g, ' ');
@@ -994,7 +1083,7 @@
       return;
     }
     if (!state.nichos.some((nicho) => nicho.id === nichoId)) {
-      definirAlerta(dom.leadFormAlert, 'Selecione um nicho vÃ¡lido.');
+      definirAlerta(dom.leadFormAlert, 'Selecione um nicho válido.');
       dom.leadNicho.focus();
       return;
     }
@@ -1004,19 +1093,19 @@
       return;
     }
     if (!telefone) {
-      definirAlerta(dom.leadFormAlert, 'Informe o nÃºmero de WhatsApp com DDD.');
+      definirAlerta(dom.leadFormAlert, 'Informe o número de WhatsApp com DDD.');
       dom.leadTelefone.focus();
       return;
     }
     if (!telefoneValido(telefone)) {
-      definirAlerta(dom.leadFormAlert, 'Telefone invÃ¡lido. Informe DDD + nÃºmero, com 10 ou 11 dÃ­gitos (ex.: 19 99999-9999).');
+      definirAlerta(dom.leadFormAlert, 'Telefone inválido. Informe DDD + número, com 10 ou 11 dígitos (ex.: 19 99999-9999).');
       dom.leadTelefone.focus();
       return;
     }
 
     const duplicado = encontrarLeadPorTelefone(telefone, idExistente);
     if (duplicado) {
-      definirAlerta(dom.leadFormAlert, `Este WhatsApp jÃ¡ estÃ¡ na base acumulada para â€œ${duplicado.empresa}â€. NÃ£o Ã© possÃ­vel cadastrar o mesmo nÃºmero duas vezes.`);
+      definirAlerta(dom.leadFormAlert, `Este WhatsApp já está na base acumulada para “${duplicado.empresa}”. Não é possível cadastrar o mesmo número duas vezes.`);
       dom.leadTelefone.focus();
       dom.leadTelefone.select();
       return;
@@ -1026,7 +1115,7 @@
     if (idExistente) {
       const lead = obterLeadPorId(idExistente);
       if (!lead) {
-        definirAlerta(dom.leadFormAlert, 'Este lead nÃ£o foi encontrado. Feche esta janela e tente novamente.');
+        definirAlerta(dom.leadFormAlert, 'Este lead não foi encontrado. Feche esta janela e tente novamente.');
         return;
       }
       lead.empresa = empresa;
@@ -1057,33 +1146,45 @@
     const salvou = salvarEstado();
     fecharModal('modalLead');
     renderTudo();
-    mostrarToast(salvou ? mensagemSucesso : `${mensagemSucesso} NÃ£o foi possÃ­vel persistir no navegador.`, salvou ? 'success' : 'warning', 5000);
+    if (salvou) {
+      mostrarToast(mensagemSucesso, 'success', 5000);
+    } else {
+      const avisoFalha = idExistente
+        ? 'Lead atualizado na tela, mas não foi possível salvar no navegador. Use “Salvar Backup (.JSON)”.'
+        : 'Lead adicionado na tela, mas não foi possível salvar no navegador. Use “Salvar Backup (.JSON)”.';
+      mostrarToast(avisoFalha, 'warning', 6000);
+    }
   }
 
   function abrirGoogleMapsDoFormulario() {
     const select = dom.leadNicho;
-    const nichoTexto = select && select.selectedIndex >= 0 ? select.options[select.selectedIndex].textContent.trim() : 'NegÃ³cios locais';
+    const nichoTexto = select && select.selectedIndex >= 0 ? select.options[select.selectedIndex].textContent.trim() : 'Negócios locais';
     const cidade = dom.leadCidade.value.trim() || DEFAULT_CITY;
     const consulta = `${nichoTexto} em ${cidade}`;
     const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consulta)}`;
     const janela = window.open(url, '_blank');
     if (janela) {
-      try { janela.opener = null; } catch (error) { /* Ignora restriÃ§Ã£o do navegador. */ }
+      try { janela.opener = null; } catch (error) { /* Ignora restrição do navegador. */ }
     } else {
       mostrarToast('O navegador bloqueou a nova aba. Permita pop-ups para abrir o Google Maps.', 'warning', 5500);
     }
   }
 
-  function interpolarMensagem(modelo, lead, nicho) {
+  function interpolarMensagem(modelo, lead, nicho, linkPadrao = '') {
     const base = typeof modelo === 'string' && modelo.trim() ? modelo : MENSAGEM_FALLBACK;
+    const empresa = lead && lead.empresa ? lead.empresa : 'sua empresa';
+    const cidade = lead && lead.cidade ? lead.cidade : DEFAULT_CITY;
+    const link = nicho && nicho.linkDemo ? nicho.linkDemo : (linkPadrao || '');
     return base
-      .replace(/\{empresa\}/gi, lead && lead.empresa ? lead.empresa : 'sua empresa')
-      .replace(/\{cidade\}/gi, lead && lead.cidade ? lead.cidade : DEFAULT_CITY)
-      .replace(/\{link_demo\}/gi, nicho && nicho.linkDemo ? nicho.linkDemo : '')
+      .replace(/\{nome\}/gi, () => empresa)
+      .replace(/\{empresa\}/gi, () => empresa)
+      .replace(/\{cidade\}/gi, () => cidade)
+      .replace(/\{link_demo\}/gi, () => link)
+      .replace(/\{link\}/gi, () => link)
       .trim();
   }
 
-  function gerarMensagemLead(lead, modo = null) {
+  function gerarMensagemLegada(lead, modo = null) {
     const nicho = obterNichoDoLead(lead);
     const modoFinal = modo === 'direto' || modo === 'seguro' ? modo : state.config.modoEnvio;
     const modelo = modoFinal === 'direto'
@@ -1092,37 +1193,213 @@
     return interpolarMensagem(modelo, lead, nicho);
   }
 
+  function gerarMensagemLead(lead, modo = null) {
+    return gerarMensagemLegada(lead, modo);
+  }
+
+  /* ---------- Motor de Rotação de Templates (templates.js) ---------- */
+  function formatarIndiceTemplate(indice) {
+    return String(Number(indice) + 1).padStart(2, '0');
+  }
+
+  function obterBancoTemplates() {
+    const banco = window.PROSPECTFLOW_TEMPLATES;
+    return banco && banco.nichos && typeof banco.nichos === 'object' ? banco : null;
+  }
+
+  function chaveTemplatesDoNicho(nicho) {
+    const banco = obterBancoTemplates();
+    if (!banco) return null;
+    const chaves = Object.keys(banco.nichos);
+    if (!chaves.length) return null;
+    if (nicho && banco.nichos[nicho.id]) return nicho.id;
+    if (nicho) {
+      const alvo = normalizarTexto(nicho.nome);
+      const porNome = chaves.find((chave) => {
+        const nomeChave = normalizarTexto(chave);
+        const nomeGrupo = normalizarTexto(banco.nichos[chave] && banco.nichos[chave].nome ? banco.nichos[chave].nome : '');
+        return Boolean(alvo) && (alvo === nomeChave || alvo === nomeGrupo || alvo.includes(nomeChave) || nomeChave.includes(alvo));
+      });
+      if (porNome) return porNome;
+      if (alvo.includes('barbearia') || alvo.includes('barbeiro')) return 'barbearia';
+      if (alvo.includes('estetica') || alvo.includes('automotiva')) return 'estetica-automotiva';
+      if (alvo.includes('hamburgueria') || alvo.includes('hamburguer') || alvo.includes('burger') || alvo.includes('lanche')) return 'hamburgueria-restaurante';
+    }
+    return banco.nichos[TEMPLATE_DEFAULT_KEY] ? TEMPLATE_DEFAULT_KEY : chaves[0];
+  }
+
+  function obterListaTemplates(chave) {
+    const banco = obterBancoTemplates();
+    if (!banco || !chave) return [];
+    const grupo = banco.nichos[chave];
+    if (!grupo || !Array.isArray(grupo.templates)) return [];
+    return grupo.templates.filter((template) => template && typeof template.texto === 'string' && template.texto.trim());
+  }
+
+  function rotuloEstiloTemplate(estilo) {
+    const banco = obterBancoTemplates();
+    if (banco && banco.estilos && typeof banco.estilos === 'object') {
+      if (typeof banco.estilos[estilo] === 'string') return banco.estilos[estilo];
+      if (banco.estilos[estilo] && typeof banco.estilos[estilo].nome === 'string') return banco.estilos[estilo].nome;
+    }
+    return TEMPLATE_STYLE_FALLBACK[estilo] || 'Variação';
+  }
+
+  function montarInfoTemplate(chave, indice, template, total, abordagem, nicho) {
+    const banco = obterBancoTemplates();
+    const grupo = banco && banco.nichos ? banco.nichos[chave] : null;
+    return {
+      chave,
+      indice,
+      numero: indice + 1,
+      total,
+      template,
+      estilo: template.estilo || 'curta',
+      estiloLabel: rotuloEstiloTemplate(template.estilo),
+      linkPadrao: template.linkPadrao || (grupo && grupo.linkPadrao) || '',
+      abordagem,
+      nicho
+    };
+  }
+
+  function selecaoAtualValida(lead) {
+    if (!lead || !state || !state.config) return null;
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual') return null;
+    const selecao = selecaoTemplatePorLead[lead.id];
+    if (!selecao) return null;
+    const nicho = obterNichoDoLead(lead);
+    const chave = chaveTemplatesDoNicho(nicho);
+    if (!chave || selecao.chave !== chave || selecao.abordagem !== abordagem) return null;
+    const lista = obterListaTemplates(chave);
+    const template = lista[selecao.indice];
+    if (!template) return null;
+    if (abordagem !== 'auto' && template.estilo !== abordagem) return null;
+    return montarInfoTemplate(chave, selecao.indice, template, lista.length, abordagem, nicho);
+  }
+
+  function sortearTemplate(lead, opcoes = {}) {
+    if (!lead || !obterBancoTemplates()) return null;
+    const nicho = obterNichoDoLead(lead);
+    const chave = chaveTemplatesDoNicho(nicho);
+    if (!chave) return null;
+    const lista = obterListaTemplates(chave);
+    if (!lista.length) return null;
+    const abordagem = opcoes.abordagem || state.config.abordagem || 'auto';
+    let pool = lista.map((template, indice) => ({ template, indice }));
+    if (abordagem !== 'auto') {
+      const filtrado = pool.filter((item) => item.template.estilo === abordagem);
+      if (filtrado.length) pool = filtrado;
+    }
+    const ultimo = state.config.ultimoTemplate ? state.config.ultimoTemplate[chave] : undefined;
+    const ultimoValido = Number.isInteger(ultimo) && ultimo >= 0 && ultimo < lista.length ? ultimo : null;
+    const selecao = selecaoTemplatePorLead[lead.id];
+    const selecaoValida = selecao && selecao.chave === chave && selecao.abordagem === abordagem ? selecao.indice : null;
+    const indiceAtual = Number.isInteger(opcoes.indiceAtual) ? opcoes.indiceAtual : null;
+    const obrigatorios = [];
+    const desejaveis = [];
+    if (opcoes.modoSorteio === 'trocar') {
+      // Ao trocar no preview, a prioridade é nunca mostrar a mesma variação atual.
+      if (indiceAtual != null) obrigatorios.push(indiceAtual);
+      if (!opcoes.ignorarUltimoEnvio && ultimoValido != null) desejaveis.push(ultimoValido);
+      if (selecaoValida != null) desejaveis.push(selecaoValida);
+    } else {
+      // Ao enviar, a prioridade é nunca repetir o último template enviado deste nicho.
+      if (!opcoes.ignorarUltimoEnvio && ultimoValido != null) obrigatorios.push(ultimoValido);
+      if (selecaoValida != null) desejaveis.push(selecaoValida);
+      if (indiceAtual != null) desejaveis.push(indiceAtual);
+    }
+    const tentativas = [
+      Array.from(new Set([...obrigatorios, ...desejaveis])),
+      Array.from(new Set(obrigatorios)),
+      []
+    ];
+    let candidatos = pool;
+    for (const bloqueados of tentativas) {
+      const bloqueio = new Set(bloqueados);
+      const disponiveis = pool.filter((item) => !bloqueio.has(item.indice));
+      if (disponiveis.length) {
+        candidatos = disponiveis;
+        break;
+      }
+    }
+    const escolhido = candidatos[Math.floor(Math.random() * candidatos.length)];
+    return montarInfoTemplate(chave, escolhido.indice, escolhido.template, lista.length, abordagem, nicho);
+  }
+
+  function registrarSelecaoTemplate(leadId, info) {
+    if (!leadId || !info) return;
+    selecaoTemplatePorLead[leadId] = {
+      chave: info.chave,
+      indice: info.indice,
+      abordagem: info.abordagem
+    };
+  }
+
+  function interpolarTemplate(info, lead) {
+    if (!info) return '';
+    return interpolarMensagem(info.template.texto, lead, info.nicho || obterNichoDoLead(lead), info.linkPadrao || '');
+  }
+
   function montarUrlWhatsApp(lead, mensagemFinal) {
     const numeroLimpo = formatarTelefoneWhatsApp(lead.telefone);
     return `https://api.whatsapp.com/send?phone=${numeroLimpo}&text=${encodeURIComponent(mensagemFinal)}`;
   }
 
-  function abrirWhatsAppDoLead(leadId) {
+  function abrirWhatsAppDoLead(leadId, opcoes = {}) {
     const lead = obterLeadPorId(leadId);
     if (!lead) {
-      mostrarToast('Lead nÃ£o encontrado. Atualize a pÃ¡gina e tente novamente.', 'error');
+      mostrarToast('Lead não encontrado. Atualize a página e tente novamente.', 'error');
       return;
     }
 
     const numeroLimpo = formatarTelefoneWhatsApp(lead.telefone);
     if (numeroLimpo.length !== 12 && numeroLimpo.length !== 13) {
       abrirAlerta(
-        'Telefone invÃ¡lido',
-        `O WhatsApp de â€œ${lead.empresa}â€ nÃ£o pÃ´de ser aberto porque o telefone informado Ã© invÃ¡lido. Informe DDD + nÃºmero, com 10 ou 11 dÃ­gitos, no botÃ£o Editar.`
+        'Telefone inválido',
+        `O WhatsApp de “${lead.empresa}” não pôde ser aberto porque o telefone informado é inválido. Informe DDD + número, com 10 ou 11 dígitos, no botão Editar.`
       );
       return;
     }
 
-    const mensagemFinal = gerarMensagemLead(lead);
+    const abordagem = state.config.abordagem || 'auto';
+    const bancoDisponivel = Boolean(obterBancoTemplates());
+    let templateInfo = null;
+    let mensagemFinal = '';
+
+    if (abordagem !== 'manual' && bancoDisponivel) {
+      if (opcoes.usarSelecaoAtual) {
+        templateInfo = selecaoAtualValida(lead);
+        if (!templateInfo && previewInfo && previewLeadId === lead.id && previewInfo.abordagem === abordagem) {
+          const nichoAtual = obterNichoDoLead(lead);
+          const chaveAtual = chaveTemplatesDoNicho(nichoAtual);
+          const listaAtual = obterListaTemplates(chaveAtual);
+          if (previewInfo.chave === chaveAtual && listaAtual[previewInfo.indice]) {
+            templateInfo = montarInfoTemplate(chaveAtual, previewInfo.indice, listaAtual[previewInfo.indice], listaAtual.length, abordagem, nichoAtual);
+          }
+        }
+      }
+      if (!templateInfo) {
+        templateInfo = sortearTemplate(lead, { modoSorteio: 'envio' });
+      }
+      if (templateInfo) {
+        registrarSelecaoTemplate(lead.id, templateInfo);
+        mensagemFinal = interpolarTemplate(templateInfo, lead);
+      }
+    }
+
     if (!mensagemFinal) {
-      abrirAlerta('Mensagem vazia', 'NÃ£o hÃ¡ uma mensagem configurada para este nicho e modo de envio. Ajuste em â€œEditar Links & Textosâ€.');
+      mensagemFinal = gerarMensagemLegada(lead);
+    }
+    if (!mensagemFinal) {
+      abrirAlerta('Mensagem vazia', 'Não há uma mensagem configurada para este nicho e modo de envio. Ajuste em “Editar Links & Textos”.');
       return;
     }
 
     const url = montarUrlWhatsApp(lead, mensagemFinal);
     const janela = window.open(url, '_blank');
     if (janela) {
-      try { janela.opener = null; } catch (error) { /* Ignora restriÃ§Ã£o do navegador. */ }
+      try { janela.opener = null; } catch (error) { /* Ignora restrição do navegador. */ }
     } else {
       try {
         const link = document.createElement('a');
@@ -1133,7 +1410,7 @@
         link.click();
         link.remove();
       } catch (error) {
-        abrirAlerta('NÃ£o foi possÃ­vel abrir o WhatsApp', 'Permita pop-ups no navegador e tente novamente. A mensagem pode ser copiada pelo botÃ£o â€œVer Textoâ€.');
+        abrirAlerta('Não foi possível abrir o WhatsApp', 'Permita pop-ups no navegador e tente novamente. A mensagem pode ser copiada pelo botão “Ver Texto”.');
         return;
       }
     }
@@ -1143,35 +1420,138 @@
     if (lead.status === 'pendente') {
       lead.status = 'enviado';
     }
+    if (templateInfo) {
+      if (!state.config.ultimoTemplate || typeof state.config.ultimoTemplate !== 'object') {
+        state.config.ultimoTemplate = {};
+      }
+      state.config.ultimoTemplate[templateInfo.chave] = templateInfo.indice;
+      ultimoTemplateInfo = {
+        chave: templateInfo.chave,
+        indice: templateInfo.indice,
+        total: templateInfo.total,
+        estiloLabel: templateInfo.estiloLabel,
+        empresa: lead.empresa
+      };
+    }
     const salvou = salvarEstado();
     if (!dom.modalPreview.hidden) fecharModal('modalPreview');
     renderTudo();
 
     const enviadosHoje = contarEnviadosHoje();
+    const avisoTemplate = templateInfo
+      ? `Template #${formatarIndiceTemplate(templateInfo.indice)} de ${templateInfo.total} enviado (${templateInfo.estiloLabel}). `
+      : '';
     if (enviadosHoje > DAILY_LIMIT) {
-      mostrarToast(`WhatsApp aberto. VocÃª chegou a ${enviadosHoje} envios hoje â€” acima do limite seguro de ${DAILY_LIMIT}. Reduza o ritmo para proteger seu nÃºmero.`, 'warning', 7000);
+      mostrarToast(`${avisoTemplate}WhatsApp aberto. Você chegou a ${enviadosHoje} envios hoje — acima do limite seguro de ${DAILY_LIMIT}. Reduza o ritmo para proteger seu número.`, 'warning', 7500);
     } else if (salvou) {
-      mostrarToast('WhatsApp aberto e data/hora do envio registrada.', 'success', 4300);
+      mostrarToast(templateInfo ? `${avisoTemplate}WhatsApp aberto e registro salvo.` : 'WhatsApp aberto e data/hora do envio registrada.', 'success', 4800);
     } else {
-      mostrarToast('WhatsApp aberto, mas nÃ£o foi possÃ­vel salvar o registro no navegador.', 'error', 6000);
+      mostrarToast(`${avisoTemplate}WhatsApp aberto, mas não foi possível salvar o registro no navegador.`, 'error', 6000);
     }
   }
 
-  function abrirPreviewLead(leadId) {
-    const lead = obterLeadPorId(leadId);
-    if (!lead) {
-      mostrarToast('Lead nÃ£o encontrado. Atualize a pÃ¡gina e tente novamente.', 'error');
-      return;
+  function montarPreviewInfoParaLead(lead, opcoes = {}) {
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      previewInfo = null;
+      return null;
     }
+    const selecaoAtual = selecaoAtualValida(lead);
+    if (opcoes.sortear) {
+      const info = sortearTemplate(lead, {
+        modoSorteio: 'trocar',
+        indiceAtual: selecaoAtual ? selecaoAtual.indice : undefined
+      });
+      previewInfo = info || selecaoAtual || null;
+    } else if (selecaoAtual) {
+      previewInfo = selecaoAtual;
+    } else {
+      previewInfo = sortearTemplate(lead, { modoSorteio: 'envio' });
+    }
+    if (previewInfo) registrarSelecaoTemplate(lead.id, previewInfo);
+    return previewInfo;
+  }
+
+  function renderPreviewConteudo(lead) {
+    if (!lead) return;
     const nicho = obterNichoDoLead(lead);
-    previewLeadId = lead.id;
-    dom.previewEyebrow.textContent = `PrÃ©via â€¢ ${nicho ? nicho.nome : 'Geral / Outros'}`;
+    const nomeNicho = nicho ? nicho.nome : 'Geral / Outros';
+    const abordagem = state.config.abordagem || 'auto';
+    dom.previewEyebrow.textContent = `Prévia • ${nomeNicho}`;
     dom.previewCompany.textContent = lead.empresa;
     dom.previewPhone.textContent = formatarTelefoneExibicao(lead.telefone);
-    dom.previewNiche.textContent = nicho ? nicho.nome : 'Geral / Outros';
-    dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1Âº Contato Seguro (Sem Link)';
-    dom.previewMessage.textContent = gerarMensagemLead(lead);
+    dom.previewNiche.textContent = nomeNicho;
+
+    const bancoDisponivel = Boolean(obterBancoTemplates());
+    if (abordagem === 'manual' || !bancoDisponivel) {
+      previewInfo = null;
+      previewTexto = gerarMensagemLegada(lead);
+      dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1º Contato Seguro (Sem Link)';
+      if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = true;
+      if (dom.previewTemplateInfo) {
+        dom.previewTemplateInfo.hidden = false;
+        dom.previewTemplateInfo.textContent = bancoDisponivel
+          ? 'Estilo Modelo do Nicho: usando o texto configurado em “Editar Links & Textos”.'
+          : 'templates.js não foi carregado; usando o modelo manual do nicho.';
+      }
+    } else {
+      if (!previewInfo) previewInfo = montarPreviewInfoParaLead(lead);
+      if (previewInfo) {
+        previewTexto = interpolarTemplate(previewInfo, lead);
+        dom.previewMode.textContent = `Template #${formatarIndiceTemplate(previewInfo.indice)} de ${previewInfo.total}`;
+        if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = false;
+        if (dom.previewTemplateInfo) {
+          dom.previewTemplateInfo.hidden = false;
+          dom.previewTemplateInfo.textContent = `${APPROACH_LABELS[previewInfo.abordagem] || APPROACH_LABELS.auto} • ${previewInfo.estiloLabel} • Use “Sortear Outra” para ver uma variação diferente antes de enviar.`;
+        }
+      } else {
+        previewInfo = null;
+        previewTexto = gerarMensagemLegada(lead);
+        dom.previewMode.textContent = state.config.modoEnvio === 'direto' ? 'Proposta Direta (Com Link)' : '1º Contato Seguro (Sem Link)';
+        if (dom.btnShufflePreview) dom.btnShufflePreview.hidden = true;
+        if (dom.previewTemplateInfo) dom.previewTemplateInfo.hidden = true;
+      }
+    }
+    dom.previewMessage.textContent = previewTexto;
+  }
+
+  function abrirPreviewLead(leadId, opcoes = {}) {
+    const lead = obterLeadPorId(leadId);
+    if (!lead) {
+      mostrarToast('Lead não encontrado. Atualize a página e tente novamente.', 'error');
+      return;
+    }
+    previewLeadId = lead.id;
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      previewInfo = null;
+    } else {
+      montarPreviewInfoParaLead(lead, { sortear: Boolean(opcoes.sortear) });
+    }
+    renderPreviewConteudo(lead);
     abrirModal('modalPreview', { focus: dom.btnSendFromPreview });
+  }
+
+  function sortearPreviewAtual() {
+    const lead = previewLeadId ? obterLeadPorId(previewLeadId) : null;
+    if (!lead) {
+      mostrarToast('Não foi possível localizar o lead para sortear outra variação.', 'error');
+      return;
+    }
+    const abordagem = state.config.abordagem || 'auto';
+    if (abordagem === 'manual' || !obterBancoTemplates()) {
+      mostrarToast('O sorteio fica disponível nos estilos de rotação. No Modelo do Nicho, edite o texto em “Editar Links & Textos”.', 'info', 5000);
+      return;
+    }
+    const indiceAtual = previewInfo ? previewInfo.indice : undefined;
+    const novo = sortearTemplate(lead, { modoSorteio: 'trocar', indiceAtual });
+    if (!novo) {
+      mostrarToast('Não há variações disponíveis para este nicho.', 'warning', 4200);
+      return;
+    }
+    previewInfo = novo;
+    registrarSelecaoTemplate(lead.id, novo);
+    renderPreviewConteudo(lead);
   }
 
   async function copiarParaAreaDeTransferencia(texto) {
@@ -1206,59 +1586,82 @@
   async function copiarMensagemPreview() {
     const lead = previewLeadId ? obterLeadPorId(previewLeadId) : null;
     if (!lead) {
-      mostrarToast('NÃ£o foi possÃ­vel localizar o lead para copiar a mensagem.', 'error');
+      mostrarToast('Não foi possível localizar o lead para copiar a mensagem.', 'error');
       return;
     }
-    const texto = gerarMensagemLead(lead);
+    const texto = previewTexto || gerarMensagemLegada(lead);
     const copiou = await copiarParaAreaDeTransferencia(texto);
     if (copiou) {
-      mostrarToast('Mensagem copiada para a Ã¡rea de transferÃªncia.', 'success', 3200);
+      mostrarToast('Mensagem copiada para a área de transferência.', 'success', 3200);
     } else {
-      abrirAlerta('NÃ£o foi possÃ­vel copiar', 'Seu navegador bloqueou a cÃ³pia automÃ¡tica. Selecione o texto da prÃ©via manualmente e use Ctrl+C.');
+      abrirAlerta('Não foi possível copiar', 'Seu navegador bloqueou a cópia automática. Selecione o texto da prévia manualmente e use Ctrl+C.');
     }
   }
 
   function alterarModoEnvio(modo) {
     if (modo !== 'seguro' && modo !== 'direto') return;
-    if (state.config.modoEnvio === modo) return;
+    if (state.config.modoEnvio === modo && state.config.abordagem === 'manual') return;
     state.config.modoEnvio = modo;
+    const mudouAbordagem = state.config.abordagem !== 'manual';
+    if (mudouAbordagem) {
+      state.config.abordagem = 'manual';
+    }
     const salvou = salvarEstado();
     renderModeSelector();
-    if (salvou) {
+    renderApproachSelector();
+    if (mudouAbordagem) {
+      mostrarToast(`Modo alterado para ${MODE_LABELS[modo]}. Estilo ativado: Modelo do Nicho.`, 'info', 4200);
+    } else if (salvou) {
       mostrarToast(`Modo alterado para ${MODE_LABELS[modo]}.`, 'info', 3400);
+    }
+  }
+
+  function alterarAbordagem(abordagem) {
+    if (!APPROACH_VALUES.includes(abordagem)) return;
+    if ((state.config.abordagem || 'auto') === abordagem) return;
+    state.config.abordagem = abordagem;
+    const salvou = salvarEstado();
+    renderModeSelector();
+    renderApproachSelector();
+    if (abordagem !== 'manual' && !obterBancoTemplates()) {
+      mostrarToast('templates.js não foi carregado. O envio continuará usando o modelo manual do nicho.', 'warning', 5200);
+      return;
+    }
+    if (salvou) {
+      mostrarToast(`Estilo de abordagem: ${APPROACH_LABELS[abordagem]}.`, 'info', 3600);
     }
   }
 
   function solicitarExclusaoLead(leadId) {
     const lead = obterLeadPorId(leadId);
     if (!lead) {
-      mostrarToast('Lead nÃ£o encontrado.', 'error');
+      mostrarToast('Lead não encontrado.', 'error');
       return;
     }
     prepararModalConfirmacao({
       eyebrow: 'Excluir lead',
       title: 'Excluir permanentemente?',
-      message: `O lead â€œ${lead.empresa}â€ serÃ¡ removido da base acumulada.\n\nEsta aÃ§Ã£o nÃ£o pode ser desfeita e nÃ£o afeta planilhas jÃ¡ exportadas.`,
+      message: `O lead “${lead.empresa}” será removido da base acumulada.\n\nEsta ação não pode ser desfeita e não afeta planilhas já exportadas.`,
       confirmLabel: 'Excluir lead',
       tone: 'danger',
       onConfirm: () => {
         state.leads = state.leads.filter((item) => item.id !== leadId);
         salvarEstado();
         renderTudo();
-        mostrarToast('Lead excluÃ­do da base.', 'success', 3500);
+        mostrarToast('Lead excluído da base.', 'success', 3500);
       }
     });
   }
 
   function solicitarLimpezaDaBase() {
     if (!state.leads.length) {
-      mostrarToast('A base jÃ¡ estÃ¡ vazia. Nenhum lead para remover.', 'info');
+      mostrarToast('A base já está vazia. Nenhum lead para remover.', 'info');
       return;
     }
     prepararModalConfirmacao({
       eyebrow: 'Zona de perigo',
       title: 'Limpar toda a base de leads?',
-      message: `VocÃª estÃ¡ prestes a remover manualmente ${state.leads.length} lead${state.leads.length === 1 ? '' : 's'} da base acumulada.\n\nOs nichos, links, textos e configuraÃ§Ãµes serÃ£o mantidos. Recomendamos baixar uma planilha ou backup antes. Esta aÃ§Ã£o nÃ£o pode ser desfeita.`,
+      message: `Você está prestes a remover manualmente ${state.leads.length} lead${state.leads.length === 1 ? '' : 's'} da base acumulada.\n\nOs nichos, links, textos e configurações serão mantidos. Recomendamos baixar uma planilha ou backup antes. Esta ação não pode ser desfeita.`,
       confirmLabel: 'Limpar base',
       tone: 'danger',
       onConfirm: () => {
@@ -1280,7 +1683,7 @@
     lead.observacao = valor;
     const salvou = salvarEstado(true);
     if (!salvou) {
-      mostrarToast('ObservaÃ§Ã£o nÃ£o pÃ´de ser salva no navegador. Use um backup JSON.', 'error', 6000);
+      mostrarToast('Observação não pôde ser salva no navegador. Use um backup JSON.', 'error', 6000);
     }
   }
 
@@ -1291,7 +1694,7 @@
     lead.status = status;
     salvarEstado();
     renderTudo();
-    mostrarToast(`Status atualizado para â€œ${rotuloStatus(status)}â€.`, 'success', 3000);
+    mostrarToast(`Status atualizado para “${rotuloStatus(status)}”.`, 'success', 3000);
   }
 
   function detectarNichoId(textoNicho, nomeEmpresa = '') {
@@ -1382,7 +1785,7 @@
       }
       if (partes.length > 4) {
         invalidos += 1;
-        erros.push({ linha: indice + 1, texto: 'HÃ¡ mais de 4 campos. Remova os pontos e vÃ­rgulas extras.' });
+        erros.push({ linha: indice + 1, texto: 'Há mais de 4 campos. Remova os pontos e vírgulas extras.' });
         return;
       }
 
@@ -1393,19 +1796,19 @@
 
       if (!empresa) {
         invalidos += 1;
-        erros.push({ linha: indice + 1, texto: 'O nome da empresa estÃ¡ vazio.' });
+        erros.push({ linha: indice + 1, texto: 'O nome da empresa está vazio.' });
         return;
       }
       if (!telefoneValido(telefone)) {
         invalidos += 1;
-        erros.push({ linha: indice + 1, texto: `${empresa}: telefone invÃ¡lido. Use DDD + nÃºmero (10 ou 11 dÃ­gitos).` });
+        erros.push({ linha: indice + 1, texto: `${empresa}: telefone inválido. Use DDD + número (10 ou 11 dígitos).` });
         return;
       }
 
       const chave = formatarTelefoneWhatsApp(telefone);
       if (chavesExistentes.has(chave) || chavesNovas.has(chave)) {
         duplicados += 1;
-        erros.push({ linha: indice + 1, texto: `${empresa}: WhatsApp jÃ¡ cadastrado na base.` });
+        erros.push({ linha: indice + 1, texto: `${empresa}: WhatsApp já cadastrado na base.` });
         return;
       }
 
@@ -1426,7 +1829,7 @@
 
     if (totalLinhas === 0) {
       dom.importReport.hidden = false;
-      dom.importReport.innerHTML = '<strong>Nada para importar.</strong> A lista estÃ¡ vazia.';
+      dom.importReport.innerHTML = '<strong>Nada para importar.</strong> A lista está vazia.';
       return;
     }
 
@@ -1440,30 +1843,30 @@
     const partesResumo = [
       `<span class="import-stat ok">${novosLeads.length} importado${novosLeads.length === 1 ? '' : 's'}</span>`,
       `<span class="import-stat dup">${duplicados} duplicado${duplicados === 1 ? '' : 's'}</span>`,
-      `<span class="import-stat err">${invalidos} invÃ¡lido${invalidos === 1 ? '' : 's'}</span>`
+      `<span class="import-stat err">${invalidos} inválido${invalidos === 1 ? '' : 's'}</span>`
     ];
     const detalhes = [];
-    if (cabecalhoIgnorado) detalhes.push('<li>Linha de cabeÃ§alho detectada e ignorada.</li>');
+    if (cabecalhoIgnorado) detalhes.push('<li>Linha de cabeçalho detectada e ignorada.</li>');
     const errosVisiveis = erros.slice(0, 50);
     for (const erro of errosVisiveis) {
       detalhes.push(`<li><strong>Linha ${erro.linha}:</strong> ${escaparHTML(erro.texto)}</li>`);
     }
     if (erros.length > 50) {
-      detalhes.push(`<li>â€¦ e mais ${erros.length - 50} ocorrÃªncia(s).</li>`);
+      detalhes.push(`<li>… e mais ${erros.length - 50} ocorrência(s).</li>`);
     }
 
     dom.importReport.hidden = false;
     dom.importReport.innerHTML = `
       <div class="import-stats">${partesResumo.join('')}</div>
       <div><strong>${totalLinhas}</strong> linha${totalLinhas === 1 ? '' : 's'} analisada${totalLinhas === 1 ? '' : 's'}.${novosLeads.length ? ' A base acumulada foi atualizada.' : ''}</div>
-      ${detalhes.length ? `<ul class="import-errors">${detalhes.join('')}</ul>` : '<div style="margin-top:6px;color:#86EFAC;">Tudo certo! Todos os leads vÃ¡lidos foram adicionados.</div>'}
+      ${detalhes.length ? `<ul class="import-errors">${detalhes.join('')}</ul>` : '<div style="margin-top:6px;color:#86EFAC;">Tudo certo! Todos os leads válidos foram adicionados.</div>'}
     `;
     dom.importReport.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
     if (novosLeads.length) {
       mostrarToast(`${novosLeads.length} lead${novosLeads.length === 1 ? '' : 's'} importado${novosLeads.length === 1 ? '' : 's'} para a base acumulada.`, 'success', 5000);
     } else if (duplicados && !invalidos) {
-      mostrarToast('Nenhum lead novo: todos os nÃºmeros jÃ¡ estavam na base.', 'warning', 5200);
+      mostrarToast('Nenhum lead novo: todos os números já estavam na base.', 'warning', 5200);
     } else {
       mostrarToast('Nenhum lead foi importado. Confira os detalhes na janela.', 'error', 5200);
     }
@@ -1512,12 +1915,12 @@
               <div class="niche-field span-2">
                 <label for="niche-direto-${escaparHTML(nicho.id)}">Mensagem com link (Proposta Direta)</label>
                 <textarea id="niche-direto-${escaparHTML(nicho.id)}" class="message-direct" data-niche-field="mensagemComLink" placeholder="Use {empresa}, {cidade} e {link_demo}.">${escaparHTML(nicho.mensagemComLink)}</textarea>
-                <small>VariÃ¡veis: {empresa}, {cidade}, {link_demo}</small>
+                <small>Variáveis: {empresa}, {cidade}, {link_demo}</small>
               </div>
               <div class="niche-field span-2">
-                <label for="niche-seguro-${escaparHTML(nicho.id)}">Mensagem segura (1Âº Contato)</label>
+                <label for="niche-seguro-${escaparHTML(nicho.id)}">Mensagem segura (1º Contato)</label>
                 <textarea id="niche-seguro-${escaparHTML(nicho.id)}" data-niche-field="mensagemSegura" placeholder="Use {empresa} e {cidade}.">${escaparHTML(nicho.mensagemSegura)}</textarea>
-                <small>VariÃ¡veis: {empresa}, {cidade}</small>
+                <small>Variáveis: {empresa}, {cidade}</small>
               </div>
             </div>
           </div>
@@ -1528,7 +1931,7 @@
   function abrirEditorNichos() {
     nichosDraft = clonarNichos(state.nichos);
     esconderAlerta(dom.nichesFormAlert);
-    atualizarStatusEditorNichos('As alteraÃ§Ãµes sÃ£o aplicadas ao salvar.');
+    atualizarStatusEditorNichos('As alterações são aplicadas ao salvar.');
     renderNichosEditor();
     abrirModal('modalNiches', { focus: dom.nichesEditor.querySelector('summary') });
   }
@@ -1539,6 +1942,7 @@
       definirAlerta(dom.nichesFormAlert, 'Limite de 20 nichos atingido. Edite um dos existentes para continuar.');
       return;
     }
+    coletarNichosDoEditor();
     let contador = nichosDraft.length + 1;
     let nome = `Novo Nicho ${contador}`;
     const nomesExistentes = new Set(nichosDraft.map((nicho) => normalizarTexto(nicho.nome)));
@@ -1596,12 +2000,12 @@
   }
 
   function salvarNichosFormulario(evento) {
-    evento.preventDefault();
+    if (evento && typeof evento.preventDefault === 'function') evento.preventDefault();
     esconderAlerta(dom.nichesFormAlert);
     coletarNichosDoEditor();
 
     if (!nichosDraft.length) {
-      definirAlerta(dom.nichesFormAlert, 'Ã‰ necessÃ¡rio manter pelo menos um nicho.');
+      definirAlerta(dom.nichesFormAlert, 'É necessário manter pelo menos um nicho.');
       return;
     }
 
@@ -1614,20 +2018,20 @@
         return;
       }
       if (nomesUsados.has(nomeNormalizado)) {
-        focarCampoNichoComErro(card, '[data-niche-field="nome"]', `O nome â€œ${nicho.nome}â€ estÃ¡ repetido. Use um nome diferente para cada nicho.`);
+        focarCampoNichoComErro(card, '[data-niche-field="nome"]', `O nome “${nicho.nome}” está repetido. Use um nome diferente para cada nicho.`);
         return;
       }
       nomesUsados.add(nomeNormalizado);
       if (!nicho.linkDemo || !urlValida(nicho.linkDemo)) {
-        focarCampoNichoComErro(card, '[data-niche-field="linkDemo"]', `Informe um link demo vÃ¡lido, comeÃ§ando com http:// ou https://, para â€œ${nicho.nome}â€.`);
+        focarCampoNichoComErro(card, '[data-niche-field="linkDemo"]', `Informe um link demo válido, começando com http:// ou https://, para “${nicho.nome}”.`);
         return;
       }
       if (!nicho.mensagemComLink.trim()) {
-        focarCampoNichoComErro(card, '[data-niche-field="mensagemComLink"]', `A mensagem com link de â€œ${nicho.nome}â€ nÃ£o pode ficar vazia.`);
+        focarCampoNichoComErro(card, '[data-niche-field="mensagemComLink"]', `A mensagem com link de “${nicho.nome}” não pode ficar vazia.`);
         return;
       }
       if (!nicho.mensagemSegura.trim()) {
-        focarCampoNichoComErro(card, '[data-niche-field="mensagemSegura"]', `A mensagem segura de â€œ${nicho.nome}â€ nÃ£o pode ficar vazia.`);
+        focarCampoNichoComErro(card, '[data-niche-field="mensagemSegura"]', `A mensagem segura de “${nicho.nome}” não pode ficar vazia.`);
         return;
       }
     }
@@ -1637,17 +2041,19 @@
     renderTudo();
     fecharModal('modalNiches');
     nichosDraft = null;
-    mostrarToast(salvou ? 'Links e textos atualizados com sucesso.' : 'Links e textos atualizados, mas nÃ£o foi possÃ­vel persistir no navegador.', salvou ? 'success' : 'warning', 5000);
+    mostrarToast(salvou ? 'Links e textos atualizados com sucesso.' : 'Links e textos atualizados, mas não foi possível persistir no navegador.', salvou ? 'success' : 'warning', 5000);
   }
 
   function atualizarResumosNichosAoDigitar(evento) {
     const alvo = evento.target;
-    if (!alvo || !alvo.matches('[data-niche-field="nome"]')) return;
+    if (!alvo || !alvo.matches('[data-niche-field]')) return;
     const card = alvo.closest('.niche-edit');
     if (!card) return;
-    const resumo = card.querySelector('.niche-summary-name');
-    if (resumo) resumo.textContent = alvo.value.trim() || 'Nicho sem nome';
-    atualizarStatusEditorNichos('AlteraÃ§Ãµes nÃ£o salvas.', 'alerta');
+    if (alvo.matches('[data-niche-field="nome"]')) {
+      const resumo = card.querySelector('.niche-summary-name');
+      if (resumo) resumo.textContent = alvo.value.trim() || 'Nicho sem nome';
+    }
+    atualizarStatusEditorNichos('Alterações não salvas.', 'alerta');
   }
 
   function sanitizarCelulaCsv(valor) {
@@ -1688,10 +2094,10 @@
       definirAlerta(
         dom.csvAlert,
         tipo === 'trabalhados'
-          ? 'Ainda nÃ£o hÃ¡ leads enviados ou trabalhados para exportar. A base completa continua salva.'
-          : 'A base estÃ¡ vazia. Cadastre ou importe leads antes de baixar a planilha.'
+          ? 'Ainda não há leads enviados ou trabalhados para exportar. A base completa continua salva.'
+          : 'A base está vazia. Cadastre ou importe leads antes de baixar a planilha.'
       );
-      mostrarToast('NÃ£o hÃ¡ registros para exportar neste recorte.', 'warning', 4300);
+      mostrarToast('Não há registros para exportar neste recorte.', 'warning', 4300);
       return;
     }
 
@@ -1704,7 +2110,7 @@
           nicho ? nicho.nome : 'Geral / Outros',
           lead.cidade,
           formatarTelefoneExibicao(lead.telefone),
-          lead.semSite ? 'NÃ£o' : 'Sim',
+          lead.semSite ? 'Não' : 'Sim',
           rotuloStatus(lead.status),
           formatarDataHora(lead.dataCadastro),
           lead.dataEnvio ? formatarDataHora(lead.dataEnvio) : '',
@@ -1722,7 +2128,7 @@
       mostrarToast(`Planilha com ${leads.length} lead${leads.length === 1 ? '' : 's'} baixada. A base continua salva.`, 'success', 5000);
     } catch (error) {
       console.error('ProspectFlow: falha ao gerar CSV.', error);
-      definirAlerta(dom.csvAlert, 'NÃ£o foi possÃ­vel gerar a planilha. Tente novamente ou salve um backup JSON.');
+      definirAlerta(dom.csvAlert, 'Não foi possível gerar a planilha. Tente novamente ou salve um backup JSON.');
       mostrarToast('Falha ao gerar a planilha.', 'error', 5000);
     }
   }
@@ -1745,7 +2151,7 @@
       mostrarToast('Backup JSON salvo. Guarde o arquivo em local seguro.', 'success', 5000);
     } catch (error) {
       console.error('ProspectFlow: falha ao gerar backup.', error);
-      mostrarToast('NÃ£o foi possÃ­vel gerar o backup JSON.', 'error', 5000);
+      mostrarToast('Não foi possível gerar o backup JSON.', 'error', 5000);
     }
   }
 
@@ -1753,7 +2159,7 @@
     let base = null;
     try {
       if (!payload || typeof payload !== 'object') {
-        throw new Error('ConteÃºdo vazio.');
+        throw new Error('Conteúdo vazio.');
       }
       if (payload.dados && typeof payload.dados === 'object') {
         base = payload.dados;
@@ -1763,10 +2169,10 @@
         base = payload;
       }
       if (!base || !Array.isArray(base.leads)) {
-        throw new Error('O arquivo nÃ£o contÃ©m uma lista de leads.');
+        throw new Error('O arquivo não contém uma lista de leads.');
       }
     } catch (error) {
-      mostrarToast('Arquivo de backup invÃ¡lido: nÃ£o foi possÃ­vel encontrar a lista de leads.', 'error', 6500);
+      mostrarToast('Arquivo de backup inválido: não foi possível encontrar a lista de leads.', 'error', 6500);
       return;
     }
 
@@ -1777,7 +2183,7 @@
       exportadoEm: typeof payload.exportadoEm === 'string' ? payload.exportadoEm : ''
     };
 
-    const dataExportacao = pendingRestore.exportadoEm ? formatarDataHora(pendingRestore.exportadoEm) : 'nÃ£o informada';
+    const dataExportacao = pendingRestore.exportadoEm ? formatarDataHora(pendingRestore.exportadoEm) : 'não informada';
     dom.restoreSummary.innerHTML = `
       <strong>${escaparHTML(pendingRestore.nomeArquivo)}</strong>
       <div class="summary-grid">
@@ -1798,7 +2204,7 @@
     input.value = '';
     if (!arquivo) return;
     if (arquivo.size > MAX_BACKUP_SIZE) {
-      mostrarToast('O arquivo Ã© grande demais para um backup do ProspectFlow (limite de 15 MB).', 'error', 6000);
+      mostrarToast('O arquivo é grande demais para um backup do ProspectFlow (limite de 15 MB).', 'error', 6000);
       return;
     }
     let texto = '';
@@ -1806,14 +2212,14 @@
       texto = await arquivo.text();
     } catch (error) {
       console.error('ProspectFlow: falha ao ler o arquivo.', error);
-      mostrarToast('NÃ£o foi possÃ­vel ler o arquivo selecionado.', 'error', 5500);
+      mostrarToast('Não foi possível ler o arquivo selecionado.', 'error', 5500);
       return;
     }
     let payload = null;
     try {
       payload = JSON.parse(texto);
     } catch (error) {
-      mostrarToast('JSON invÃ¡lido. Selecione um arquivo de backup exportado pelo ProspectFlow.', 'error', 6500);
+      mostrarToast('JSON inválido. Selecione um arquivo de backup exportado pelo ProspectFlow.', 'error', 6500);
       return;
     }
     prepararRestauracao(payload, arquivo.name);
@@ -1881,8 +2287,13 @@
         fecharModal('modalRestore');
         pendingRestore = null;
         previewLeadId = null;
+        previewInfo = null;
+        previewTexto = '';
+        selecaoTemplatePorLead = {};
+        ultimoTemplateInfo = null;
         renderTudo();
-        mostrarToast(`Backup restaurado: ${state.leads.length} lead${state.leads.length === 1 ? '' : 's'} substituÃ­ram a base anterior.`, 'success', 6000);
+        const verbo = state.leads.length === 1 ? 'substituiu' : 'substituíram';
+        mostrarToast(`Backup restaurado: ${state.leads.length} lead${state.leads.length === 1 ? '' : 's'} ${verbo} a base anterior.`, 'success', 6000);
         return;
       }
 
@@ -1894,12 +2305,12 @@
       pendingRestore = null;
       renderTudo();
       const resumo = resultado.ignorados
-        ? `${resultado.adicionados} lead${resultado.adicionados === 1 ? '' : 's'} restaurado${resultado.adicionados === 1 ? '' : 's'}; ${resultado.ignorados} jÃ¡ existia${resultado.ignorados === 1 ? '' : 'm'} e nÃ£o foi duplicado.`
+        ? `${resultado.adicionados} lead${resultado.adicionados === 1 ? '' : 's'} restaurado${resultado.adicionados === 1 ? '' : 's'}; ${resultado.ignorados} já existia${resultado.ignorados === 1 ? '' : 'm'} e não ${resultado.ignorados === 1 ? 'foi duplicado' : 'foram duplicados'}.`
         : `${resultado.adicionados} lead${resultado.adicionados === 1 ? '' : 's'} restaurado${resultado.adicionados === 1 ? '' : 's'} para a base acumulada.`;
       mostrarToast(resumo, 'success', 6000);
     } catch (error) {
       console.error('ProspectFlow: falha ao restaurar backup.', error);
-      definirAlerta(dom.restoreAlert, 'NÃ£o foi possÃ­vel restaurar este backup. O arquivo pode estar corrompido. Tente novamente.');
+      definirAlerta(dom.restoreAlert, 'Não foi possível restaurar este backup. O arquivo pode estar corrompido. Tente novamente.');
       mostrarToast('Falha ao restaurar o backup.', 'error', 5500);
     }
   }
@@ -1911,6 +2322,7 @@
     const acao = botao.dataset.action;
     if (!id) return;
     if (acao === 'preview') abrirPreviewLead(id);
+    else if (acao === 'swap') abrirPreviewLead(id, { sortear: true });
     else if (acao === 'send') abrirWhatsAppDoLead(id);
     else if (acao === 'edit') abrirFormularioLead(id);
     else if (acao === 'delete') solicitarExclusaoLead(id);
@@ -1985,12 +2397,31 @@
       if (botao) alterarModoEnvio(botao.dataset.mode);
     });
 
+    dom.approachSegmented.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('.approach-btn');
+      if (botao) alterarAbordagem(botao.dataset.approach);
+    });
+
     dom.leadForm.addEventListener('submit', salvarLeadFormulario);
+    dom.btnSaveLead.addEventListener('click', salvarLeadFormulario);
+    dom.leadForm.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter' && evento.target.matches('input') && !evento.shiftKey) {
+        evento.preventDefault();
+        salvarLeadFormulario();
+      }
+    });
     dom.btnGoogleMaps.addEventListener('click', abrirGoogleMapsDoFormulario);
 
     dom.btnDoImport.addEventListener('click', realizarImportacao);
     dom.btnAddNiche.addEventListener('click', adicionarNichoPersonalizado);
     dom.nichesForm.addEventListener('submit', salvarNichosFormulario);
+    dom.btnSaveNiches.addEventListener('click', salvarNichosFormulario);
+    dom.nichesForm.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter' && evento.target.matches('input') && !evento.shiftKey) {
+        evento.preventDefault();
+        salvarNichosFormulario();
+      }
+    });
     dom.nichesEditor.addEventListener('input', atualizarResumosNichosAoDigitar);
 
     dom.modalCsv.addEventListener('click', (evento) => {
@@ -1998,9 +2429,10 @@
       if (botao) exportarCsv(botao.dataset.export);
     });
 
+    dom.btnShufflePreview.addEventListener('click', sortearPreviewAtual);
     dom.btnCopyMessage.addEventListener('click', copiarMensagemPreview);
     dom.btnSendFromPreview.addEventListener('click', () => {
-      if (previewLeadId) abrirWhatsAppDoLead(previewLeadId);
+      if (previewLeadId) abrirWhatsAppDoLead(previewLeadId, { usarSelecaoAtual: true });
     });
 
     dom.btnConfirmAction.addEventListener('click', () => {
@@ -2010,8 +2442,8 @@
         try {
           callback();
         } catch (error) {
-          console.error('ProspectFlow: erro ao executar confirmaÃ§Ã£o.', error);
-          mostrarToast('A aÃ§Ã£o foi confirmada, mas ocorreu um erro ao executÃ¡-la.', 'error', 5500);
+          console.error('ProspectFlow: erro ao executar confirmação.', error);
+          mostrarToast('A ação foi confirmada, mas ocorreu um erro ao executá-la.', 'error', 5500);
         }
       }
     });
@@ -2062,7 +2494,7 @@
         renderTudo();
         mostrarToast('A base foi atualizada em outra aba do navegador.', 'info', 4200);
       } catch (error) {
-        console.error('ProspectFlow: alteraÃ§Ã£o recebida de outra aba Ã© invÃ¡lida.', error);
+        console.error('ProspectFlow: alteração recebida de outra aba é inválida.', error);
       }
     });
 
@@ -2075,11 +2507,11 @@
     renderTudo();
 
     if (!storageAvailable) {
-      mostrarToast('AtenÃ§Ã£o: o armazenamento local estÃ¡ indisponÃ­vel. Salve backups com frequÃªncia.', 'warning', 8000);
+      mostrarToast('Atenção: o armazenamento local está indisponível. Salve backups com frequência.', 'warning', 8000);
     }
     if (corruptedStorageFound) {
       window.setTimeout(() => {
-        mostrarToast('A base local anterior estava corrompida. Uma cÃ³pia bruta foi preservada e os modelos padrÃ£o foram carregados.', 'warning', 9000);
+        mostrarToast('A base local anterior estava corrompida. Uma cópia bruta foi preservada e os modelos padrão foram carregados.', 'warning', 9000);
       }, 500);
     }
     if (storageListenerReady) {
