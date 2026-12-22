@@ -1,339 +1,458 @@
 /*
- * ProspectFlow — Banco de Templates Rotativos (Anti-Bloqueio)
- * ---------------------------------------------------------------------------
- * 4 nichos x 8 variações curtas (3 a 4 linhas cada) = 32 templates.
- * Variáveis substituídas pelo ProspectFlow: {nome}, {cidade} e {link}.
- * Estilos: curta | dor | portfolio
- *   - curta:     3 a 4 linhas, direto ao ponto
- *   - dor:       problema real do negócio + solução + chamada
- *   - portfolio: portfólio local, modelo pronto e entrega em 48h
+ * ProspectFlow — Templates de Abordagem em 3 Toques
+ * 5 nichos x 3 toques x 4 variações = 60 templates.
+ *
+ * Variáveis por toque:
+ *   toque1: {nome}, {cidade}, {gancho}
+ *   toque2: {nome}, {cidade}, {gancho}, {link}
+ *   toque3: {nome}, {cidade}
  */
 (function (global) {
   'use strict';
 
-  var ESTILOS = {
-    curta: 'Curta e Direta',
-    dor: 'Focada em Dor',
-    portfolio: 'Portfólio Local (48h)'
-  };
-
   var NICHOS = {
-    'barbearia': {
+    barbearia: {
       nome: 'Barbearia',
-      linkPadrao: 'https://barbearia-eta-two.vercel.app/',
-      templates: [
+      toque1: [
         {
-          id: 'barbearia-01',
-          estilo: 'curta',
-          titulo: 'Agenda no WhatsApp',
-          texto: `Fala, pessoal da {nome}!
-Sou dev aqui de {cidade} e montei um modelo de site para barbearia com agendamento que cai direto no WhatsApp de vocês.
-Olha como ficou: {link}
-Faz sentido para a rotina da barbearia?`
+          id: 'barbearia_t1_01',
+          texto: `Fala, vi a {nome} em {cidade} e dei uma olhada no Instagram de vocês.
+Reparei numa coisa: {gancho}
+A agenda fica toda no direct, então cada horário depende de alguém responder antes do cliente desistir.
+Vocês preferem continuar assim ou já pensaram em deixar o cliente marcar sozinho?`
         },
         {
-          id: 'barbearia-02',
-          estilo: 'curta',
-          titulo: 'Tabela de cortes + agenda online',
-          texto: `Opa, tudo certo aí na {nome}?
-Fiz um site modelo para barbearias de {cidade} com tabela de cortes e agenda online no WhatsApp.
-Dá uma olhada: {link}`
+          id: 'barbearia_t1_02',
+          texto: `Oi, encontrei a {nome} em {cidade} e olhei como vocês organizam os horários.
+O ponto que notei foi este: {gancho}
+Muita gente quer cortar cabelo ou fazer a barba, mas não acha um lugar claro para ver os horários livres.
+Como o cliente de vocês faz hoje para descobrir se tem vaga?`
         },
         {
-          id: 'barbearia-03',
-          estilo: 'curta',
-          titulo: 'Cliente fecha horário sozinho',
-          texto: `Boa tarde, equipe da {nome}!
-Criei um modelo de site para barbearia em {cidade} com horários e serviços que o cliente já fecha pelo WhatsApp.
-Link do modelo: {link}`
+          id: 'barbearia_t1_03',
+          texto: `Boa tarde, passei pelo perfil da {nome} em {cidade}.
+Uma coisa me chamou atenção: {gancho}
+O visual de vocês está bem cuidado, mas quem quer agendar não encontra um botão claro para chamar no WhatsApp.
+Isso é uma escolha de vocês ou só falta alguém para ajustar essa parte?`
         },
         {
-          id: 'barbearia-04',
-          estilo: 'dor',
-          titulo: 'Perder cliente na hora do corte',
-          texto: `Fala, pessoal da {nome}!
-Sabe aquele cliente que some porque chamou na hora do corte e ninguém atendeu? Com uma agenda automática no WhatsApp ele mesmo marca o horário.
-Montei um modelo para barbearias de {cidade}: {link}
-Quer que eu te mostre como funciona?`
+          id: 'barbearia_t1_04',
+          texto: `Oi, vi a {nome} em {cidade} e olhei as fotos dos cortes de vocês.
+Anotei o seguinte: {gancho}
+O cliente chama no direct, espera resposta e às vezes marca com outra barbearia enquanto isso.
+Vocês sentem que perdem horário assim ou o movimento pelo direct dá conta?`
+        }
+      ],
+      toque2: [
+        {
+          id: 'barbearia_t2_01',
+          texto: `Oi, {nome}, só passando para retomar.
+O que reparei em {cidade} foi isto: {gancho}
+Deixei um exemplo de 1 minuto mostrando o cliente marcando horário sozinho: {link}
+Olha com calma e me diz se vale a pena eu adaptar para vocês.`
         },
         {
-          id: 'barbearia-05',
-          estilo: 'dor',
-          titulo: 'Cliente indo para o concorrente',
-          texto: `Opa, tudo bem na {nome}?
-Perder cliente para a barbearia da esquina por causa de horário é ruim demais. Um site próprio em {cidade} com agendamento no WhatsApp segura essa clientela.
-Veja o modelo: {link}
-Posso adaptar com os cortes e preços de vocês.`
+          id: 'barbearia_t2_02',
+          texto: `Olá, deixo aqui o exemplo que comentei com a {nome}.
+Recapitulando: {gancho}
+Aqui está um exemplo de 1 minuto de como a agenda com botão no Instagram funcionaria em {cidade}: {link}
+Se não for prioridade, é só me dizer que eu não volto a insistir.`
         },
         {
-          id: 'barbearia-06',
-          estilo: 'dor',
-          titulo: 'Agenda no caderno ou na DM',
-          texto: `Fala, equipe da {nome}!
-Se a agenda de vocês ainda é só no caderninho ou na DM, o cliente de {cidade} desiste e vai no concorrente. Um site simples com agendamento automático resolve isso.
-Olha o modelo que montei: {link}
-Pagamento único, sem mensalidade.`
+          id: 'barbearia_t2_03',
+          texto: `Oi, {nome}, só um retorno rápido.
+Retomando em uma frase: {gancho}
+Aqui está um exemplo de 1 minuto de como os horários ficariam organizados em {cidade}: {link}
+Vale a pena eu adaptar essa ideia para vocês ou prefere que eu encerre?`
         },
         {
-          id: 'barbearia-07',
-          estilo: 'portfolio',
-          titulo: 'Portfólio local + entrega em 48h',
-          texto: `Boa tarde, pessoal da {nome}!
-Sou desenvolvedor em {cidade} e estou montando portfólio local com sites para barbearias. Esse aqui já tem agendamento no WhatsApp e visual profissional:
-{link}
-Se curtirem, entrego a versão de vocês em até 48h.`
+          id: 'barbearia_t2_04',
+          texto: `Boa tarde, {nome}, passando para deixar o exemplo.
+O que vi em {cidade} foi simples: {gancho}
+Deixei um exemplo de 1 minuto de como um botão de agendamento tiraria essa carga do direct: {link}
+Se fizer sentido, seguimos; se não, fico tranquilo e não insisto.`
+        }
+      ],
+      toque3: [
+        {
+          id: 'barbearia_t3_01',
+          texto: `Oi, esta é minha última mensagem para a {nome}.
+Se quiser ver como a agenda ficaria, responde “manda” que eu envio.
+Se não for o momento aí em {cidade}, sem problema e não insisto mais.`
         },
         {
-          id: 'barbearia-08',
-          estilo: 'portfolio',
-          titulo: 'Visual profissional no lugar do link na bio',
-          texto: `Opa, tudo certo na {nome}?
-Esse é um dos modelos do meu portfólio em {cidade}: site para barbearia com tabela de cortes, agenda no WhatsApp e visual mais profissional que link na bio.
-Dá uma olhada: {link}
-Consigo deixar com a cara da {nome} em 48h, com pagamento único.`
+          id: 'barbearia_t3_02',
+          texto: `Olá, encerro por aqui minha conversa com a {nome}.
+Se quiser receber o exemplo, é só responder “manda”.
+Se preferir deixar para depois em {cidade}, tudo certo e não volto a escrever.`
+        },
+        {
+          id: 'barbearia_t3_03',
+          texto: `Oi, esta é a última mensagem que envio para a {nome}.
+Se fizer sentido ver a agenda e o botão de horário, responde “manda” que eu envio.
+Se não for prioridade em {cidade}, fico tranquilo e encerro.`
+        },
+        {
+          id: 'barbearia_t3_04',
+          texto: `Bom dia, não quero ocupar mais seu tempo na {nome}.
+Se quiser que eu envie o exemplo, responde só “manda”.
+Se não for o momento em {cidade}, fica tranquilo que não volto a insistir.`
         }
       ]
     },
-
     'estetica-automotiva': {
       nome: 'Estética Automotiva',
-      linkPadrao: 'https://kronos-opencode.vercel.app/',
-      templates: [
+      toque1: [
         {
-          id: 'estetica-automotiva-01',
-          estilo: 'curta',
-          titulo: 'Calculadora por porte do carro',
-          texto: `Opa, tudo certo com a equipe da {nome}?
-Sou dev em {cidade} e fiz um modelo de site para estética automotiva com calculadora de orçamento por porte (hatch, sedan e SUV).
-Olha aqui: {link}
-O cliente já chega no WhatsApp de vocês com o valor na mão.`
+          id: 'estetica_t1_01',
+          texto: `Oi, encontrei a {nome} em {cidade} e vi os trabalhos de vocês no Instagram.
+O detalhe que notei foi este: {gancho}
+Quando o orçamento só sai pelo direct, cada interessado precisa esperar alguém responder para saber o valor.
+Isso costuma travar algum serviço ou o volume pelo direct dá conta?`
         },
         {
-          id: 'estetica-automotiva-02',
-          estilo: 'curta',
-          titulo: 'Orçamento automático + planos mensais',
-          texto: `Fala, pessoal da {nome}!
-Criei um site modelo para estética automotiva em {cidade} com orçamento automático e planos mensais de manutenção.
-Link: {link}
-Pagamento único, sem mensalidade.`
+          id: 'estetica_t1_02',
+          texto: `Boa tarde, encontrei a {nome} em {cidade}; os antes e depois de vocês chamam atenção.
+Uma coisa que notei: {gancho}
+Mesmo com fotos boas, quem vê o resultado não encontra um caminho direto para pedir orçamento no WhatsApp.
+Vocês deixam esse contato só na bio ou existe algum outro lugar que eu não encontrei?`
         },
         {
-          id: 'estetica-automotiva-03',
-          estilo: 'curta',
-          titulo: 'Agendamento direto no WhatsApp',
-          texto: `Boa tarde, equipe da {nome}!
-Modelo de site para estética automotiva em {cidade} com calculadora por porte do carro e agendamento direto no WhatsApp.
-Dá uma olhada: {link}`
+          id: 'estetica_t1_03',
+          texto: `Oi, achei a {nome} em {cidade} enquanto procurava estéticas automotivas da região.
+Reparei no seguinte: {gancho}
+Responder cada orçamento no direct toma tempo e ainda deixa o cliente sem saber o valor enquanto espera.
+Vocês já têm uma tabela pronta ou cada carro exige uma resposta diferente?`
         },
         {
-          id: 'estetica-automotiva-04',
-          estilo: 'dor',
-          titulo: 'Orçamento respondido um por um',
-          texto: `Opa, tudo bem na {nome}?
-Responder orçamento de lavagem e polimento um por um toma um tempo que vocês não têm. Com a calculadora por porte (hatch, sedan, SUV), o cliente de {cidade} já vê o valor e chama no WhatsApp.
-Olha o modelo: {link}
-Quer que eu adapte para os serviços de vocês?`
+          id: 'estetica_t1_04',
+          texto: `Fala, encontrei a {nome} em {cidade} e fiquei olhando os resultados que vocês postam.
+O ponto que me chamou atenção foi este: {gancho}
+Quem se impressiona com o antes e depois não consegue avançar para um orçamento sem mandar mensagem e esperar.
+Como vocês fazem hoje para transformar essa curiosidade em conversa?`
+        }
+      ],
+      toque2: [
+        {
+          id: 'estetica_t2_01',
+          texto: `Oi, só retomando o que falei com a {nome}.
+O ponto era este: {gancho}
+Deixei um exemplo de 1 minuto que mostra o orçamento funcionando em {cidade}: {link}
+Se gostar, eu adapto para os serviços de vocês; se não, encerro por aqui.`
         },
         {
-          id: 'estetica-automotiva-05',
-          estilo: 'dor',
-          titulo: 'Demora no orçamento perde cliente',
-          texto: `Fala, equipe da {nome}!
-Se o orçamento demora, o cliente de {cidade} fecha com o concorrente. Montei um site para estética automotiva com calculadora automática e planos mensais de manutenção.
-Veja como ficou: {link}
-Pagamento único, sem mensalidade.`
+          id: 'estetica_t2_02',
+          texto: `Oi, {nome}, rapidinho.
+Retomando em uma frase o que vi em {cidade}: {gancho}
+Olha um exemplo de 1 minuto de como o cliente veria os serviços e chamaria no WhatsApp: {link}
+Me diz se faz sentido continuar essa conversa.`
         },
         {
-          id: 'estetica-automotiva-06',
-          estilo: 'dor',
-          titulo: 'Visual de estúdio premium',
-          texto: `Boa tarde, pessoal da {nome}!
-Estética automotiva boa em {cidade} muitas vezes perde cliente só pela demora no orçamento. Um site com calculadora por porte e planos mensais organiza a demanda e passa visual de estúdio premium.
-Olha o modelo: {link}
-Posso personalizar com as fotos dos trabalhos de vocês.`
+          id: 'estetica_t2_03',
+          texto: `Olá, passando para deixar o exemplo que prometi para a {nome}.
+Só para lembrar o que notei em {cidade}: {gancho}
+Separei um exemplo de 1 minuto de como o orçamento pode ficar mais simples para o cliente: {link}
+Se não for útil agora, fico tranquilo e não insisto.`
         },
         {
-          id: 'estetica-automotiva-07',
-          estilo: 'portfolio',
-          titulo: 'Portfólio local + entrega em 48h',
-          texto: `Opa, tudo certo na {nome}?
-Sou desenvolvedor em {cidade} e estou fechando portfólio local com sites para estética automotiva. Esse modelo tem calculadora de orçamento por porte, planos mensais e visual de estúdio premium:
-{link}
-Se gostarem, entrego a versão de vocês em 48h.`
+          id: 'estetica_t2_04',
+          texto: `Oi, {nome}, só um retorno curto.
+O que me chamou atenção em {cidade} foi isto: {gancho}
+Separei um exemplo de 1 minuto com o orçamento e o agendamento funcionando na prática: {link}
+Vale a pena eu te mostrar como ficaria com os serviços de vocês?`
+        }
+      ],
+      toque3: [
+        {
+          id: 'estetica_t3_01',
+          texto: `Oi, minha parte termina aqui com a {nome}.
+Se quiser ver o exemplo de orçamento e agendamento, responde “manda” que eu envio.
+Se não for prioridade aí em {cidade}, sem problema e não insisto mais.`
         },
         {
-          id: 'estetica-automotiva-08',
-          estilo: 'portfolio',
-          titulo: 'Modelo pronto para hatch, sedan e SUV',
-          texto: `Fala, pessoal da {nome}!
-Esse é um dos meus modelos de portfólio em {cidade}: site para estética automotiva com orçamento automático por hatch, sedan ou SUV e agendamento no WhatsApp.
-Confere: {link}
-Consigo adaptar com a identidade da {nome} em 48h, com pagamento único.`
+          id: 'estetica_t3_02',
+          texto: `Olá, deixo você seguir a rotina em {cidade} e encerro por aqui.
+Se quiser ver o exemplo que preparei para a {nome}, responde “manda”.
+Se não for prioridade agora, sem problema e não volto a escrever.`
+        },
+        {
+          id: 'estetica_t3_03',
+          texto: `Oi, esta é a última vez que escrevo.
+Se fizer sentido ver como o cliente pediria orçamento, responde “manda” que eu envio.
+Se não for o momento para a {nome} em {cidade}, fico tranquilo e não insisto mais.`
+        },
+        {
+          id: 'estetica_t3_04',
+          texto: `Boa tarde, encerro por aqui e deixo a {nome} seguir o dia em {cidade}.
+Se quiser ver o exemplo depois, responde só “manda”.
+Se não for prioridade, fica tranquilo que não volto a insistir.`
         }
       ]
     },
-
-    'hamburgueria-restaurante': {
+    hamburgueria: {
       nome: 'Hamburgueria',
-      linkPadrao: 'https://lanche-hamburgueria-ecru.vercel.app/',
-      templates: [
+      toque1: [
         {
-          id: 'hamburgueria-restaurante-01',
-          estilo: 'curta',
-          titulo: 'Cardápio digital com pedido no WhatsApp',
-          texto: `Fala, pessoal da {nome}!
-Sou dev em {cidade} e montei um modelo de cardápio digital para hamburgueria: o cliente escolhe os lanches e o pedido chega pronto no WhatsApp de vocês.
-Olha aqui: {link}
-Sem pagar taxa de aplicativo.`
+          id: 'hamburgueria_t1_01',
+          texto: `Oi, encontrei a {nome} em {cidade} e fiquei com fome só de ver as fotos.
+Uma coisa que notei: {gancho}
+Quando o cardápio está em foto no feed, o cliente precisa ampliar, procurar preço e às vezes desiste antes de pedir.
+Vocês já pensaram em ter o cardápio atualizado em um lugar só?`
         },
         {
-          id: 'hamburgueria-restaurante-02',
-          estilo: 'curta',
-          titulo: 'Pedido organizado direto no WhatsApp',
-          texto: `Opa, tudo certo com a equipe da {nome}?
-Criei um cardápio digital próprio para hamburguerias de {cidade} que manda o pedido organizado direto no WhatsApp.
-Link do modelo: {link}
-Pagamento único, sem mensalidade.`
+          id: 'hamburgueria_t1_02',
+          texto: `Fala, vi a {nome} em {cidade} e olhei como vocês recebem os pedidos.
+O detalhe que anotei foi este: {gancho}
+Mensagem de pedido no meio de conversa se mistura com dúvida de cliente e fica difícil conferir item, endereço e troco.
+Vocês conseguem dar conta no WhatsApp ou já aconteceu de algum pedido passar batido?`
         },
         {
-          id: 'hamburgueria-restaurante-03',
-          estilo: 'curta',
-          titulo: 'Entrega ou retirada sem aplicativo',
-          texto: `Boa tarde, pessoal da {nome}!
-Modelo de site para hamburgueria em {cidade} com cardápio próprio, entrega ou retirada e pedido pronto no WhatsApp.
-Dá uma olhada: {link}`
+          id: 'hamburgueria_t1_03',
+          texto: `Boa tarde, encontrei a {nome} em {cidade} e vi que o delivery de vocês está no iFood.
+Reparei nisto: {gancho}
+A vitrine do aplicativo é boa, mas cada pedido sai com taxa e o cliente muitas vezes nem sabe que existe um canal direto com vocês.
+Vocês já têm algum canal próprio ou o iFood acabou virando a única porta?`
         },
         {
-          id: 'hamburgueria-restaurante-04',
-          estilo: 'dor',
-          titulo: 'Taxas altas de aplicativo comendo a margem',
-          texto: `Fala, equipe da {nome}!
-Cada pedido pelo aplicativo de entrega sai com uma taxa alta que come a margem de vocês. Com cardápio digital próprio em {cidade}, o pedido chega pronto no WhatsApp e a cozinha ganha agilidade.
-Olha o modelo: {link}
-Quer que eu adapte com os lanches da {nome}?`
+          id: 'hamburgueria_t1_04',
+          texto: `Oi, vi a {nome} em {cidade} e fiquei olhando o cardápio que vocês postam.
+Um detalhe me chamou atenção: {gancho}
+Com foto no feed e pedido no meio do WhatsApp, é fácil o cliente se confundir com preço, adicional e taxa de entrega.
+Como está sendo para vocês manter isso organizado hoje?`
+        }
+      ],
+      toque2: [
+        {
+          id: 'hamburgueria_t2_01',
+          texto: `Oi, só retomando o contato com a {nome}.
+O ponto era este: {gancho}
+Montei um exemplo de 1 minuto de cardápio digital com pedido que chega pronto no WhatsApp em {cidade}: {link}
+Se fizer sentido, adapto com os lanches de vocês; se não, encerro por aqui.`
         },
         {
-          id: 'hamburgueria-restaurante-05',
-          estilo: 'dor',
-          titulo: 'Depender só de app de entrega é caro',
-          texto: `Opa, tudo bem na {nome}?
-Depender só de aplicativo de entrega é caro: as taxas sobem e o cliente nem fica com vocês. Montei um site de pedidos próprio para hamburguerias de {cidade}.
-Veja como ficou: {link}
-Pagamento único, sem mensalidade.`
+          id: 'hamburgueria_t2_02',
+          texto: `Oi, {nome}, passando rapidinho.
+Retomando em uma frase o que notei: {gancho}
+Aqui está um exemplo de 1 minuto de como o pedido chegaria organizado em {cidade}, sem taxa de aplicativo: {link}
+Olha com calma e me diz se vale a pena conversar.`
         },
         {
-          id: 'hamburgueria-restaurante-06',
-          estilo: 'dor',
-          titulo: 'Cozinha lenta e pedido bagunçado',
-          texto: `Boa tarde, equipe da {nome}!
-Pedido anotado no papel ou no WhatsApp bagunçado atrasa a cozinha e ainda derruba a margem com taxa de aplicativo. Um cardápio digital próprio deixa o pedido pronto e organizado.
-Olha o modelo que fiz para {cidade}: {link}
-Posso personalizar com a logo e os lanches de vocês.`
+          id: 'hamburgueria_t2_03',
+          texto: `Olá, deixo aqui o exemplo para a {nome}.
+Sobre o que comentei em {cidade}: {gancho}
+Separei um exemplo de 1 minuto do cardápio e do botão de pedido funcionando na prática: {link}
+Se não for prioridade agora, é só ignorar esta mensagem.`
         },
         {
-          id: 'hamburgueria-restaurante-07',
-          estilo: 'portfolio',
-          titulo: 'Portfólio local + entrega em 48h',
-          texto: `Opa, tudo certo com o pessoal da {nome}?
-Sou desenvolvedor em {cidade} e estou fechando portfólio local com sites para hamburguerias. Esse modelo tem cardápio digital, pedido pronto no WhatsApp e zero taxa de aplicativo:
-{link}
-Se curtirem, entrego a versão de vocês em 48h.`
+          id: 'hamburgueria_t2_04',
+          texto: `Oi, {nome}, só para retomar.
+O que vi em {cidade} foi isto: {gancho}
+Aqui está um exemplo de 1 minuto com cardápio próprio e pedido direto no WhatsApp: {link}
+Vale a pena eu mostrar como ficaria com o nome e os lanches de vocês?`
+        }
+      ],
+      toque3: [
+        {
+          id: 'hamburgueria_t3_01',
+          texto: `Oi, encerro minha parte com a {nome} por aqui.
+Se quiser ver o cardápio digital funcionando, responde “manda” que eu envio.
+Se não for o momento aí em {cidade}, sem problema e não insisto mais.`
         },
         {
-          id: 'hamburgueria-restaurante-08',
-          estilo: 'portfolio',
-          titulo: 'Cardápio próprio com a cara da casa',
-          texto: `Fala, equipe da {nome}!
-Esse é um dos modelos do meu portfólio em {cidade}: cardápio digital para hamburgueria com pedido direto no WhatsApp, entrega ou retirada e cozinha mais ágil.
-Confere: {link}
-Consigo adaptar com a identidade da {nome} em 48h, com pagamento único.`
+          id: 'hamburgueria_t3_02',
+          texto: `Olá, esta é a última vez que falo com a {nome}.
+Se quiser receber o exemplo de pedido no WhatsApp, é só responder “manda”.
+Se preferir deixar para depois em {cidade}, tudo certo e não volto a escrever.`
+        },
+        {
+          id: 'hamburgueria_t3_03',
+          texto: `Oi, minha mensagem para a {nome} termina aqui.
+Se fizer sentido ver o cardápio próprio no ar, responde “manda” que eu envio.
+Se não for prioridade em {cidade}, fico tranquilo e encerro.`
+        },
+        {
+          id: 'hamburgueria_t3_04',
+          texto: `Bom dia, não quero ocupar mais seu tempo na {nome}.
+Se quiser que eu envie o exemplo sem taxa de aplicativo, responde só “manda”.
+Se não for o momento em {cidade}, fico tranquilo e não insisto mais.`
         }
       ]
     },
-
-    'geral-outros': {
-      nome: 'Geral / Outros',
-      linkPadrao: 'https://kauahenriquedev.vercel.app/',
-      templates: [
+    clinica: {
+      nome: 'Clínica',
+      toque1: [
         {
-          id: 'geral-outros-01',
-          estilo: 'curta',
-          titulo: 'Site rápido com contato no WhatsApp',
-          texto: `Fala, pessoal da {nome}!
-Sou dev em {cidade} e faço sites rápidos para negócios locais, com contato direto no WhatsApp.
-Olha um exemplo do meu trabalho: {link}
-Pagamento único, sem mensalidade.`
+          id: 'clinica_t1_01',
+          texto: `Oi, vi a {nome} em {cidade} enquanto pesquisava clínicas da região.
+Uma coisa me chamou atenção: {gancho}
+Quem encontra vocês no Google não acha uma página própria para confirmar horários e falar com a recepção.
+É proposital atender só pelo Instagram ou isso acabou ficando em segundo plano?`
         },
         {
-          id: 'geral-outros-02',
-          estilo: 'curta',
-          titulo: 'Modelo para quem ainda não tem site',
-          texto: `Opa, tudo certo com a equipe da {nome}?
-Criei um modelo de site profissional para negócios de {cidade} que ainda não têm presença própria na internet.
-Dá uma olhada: {link}
-Posso adaptar para a {nome} sem compromisso.`
+          id: 'clinica_t1_02',
+          texto: `Oi, encontrei a {nome} em {cidade} e olhei as avaliações de vocês.
+O detalhe que anotei foi este: {gancho}
+Quem gosta do atendimento não encontra um caminho simples para chamar a clínica no WhatsApp.
+Vocês percebem isso ou as avaliações já trazem gente suficiente?`
         },
         {
-          id: 'geral-outros-03',
-          estilo: 'curta',
-          titulo: 'Modelo versátil para negócio local',
-          texto: `Boa tarde, equipe da {nome}!
-Sou desenvolvedor aqui em {cidade} e montei um site modelo que funciona bem para qualquer negócio local.
-Link: {link}
-O que acharam?`
+          id: 'clinica_t1_03',
+          texto: `Olá, vi o perfil da {nome} em {cidade} e fiquei um tempo olhando a bio de vocês.
+Reparei nisto: {gancho}
+Quem chega pelo Instagram precisa passar pelo Linktree e por mais um clique até encontrar o WhatsApp da clínica.
+Vocês têm ideia de quantas pessoas param no caminho e não chegam a chamar?`
         },
         {
-          id: 'geral-outros-04',
-          estilo: 'dor',
-          titulo: 'Cliente pesquisa no Google e não encontra',
-          texto: `Fala, pessoal da {nome}!
-Quando o cliente de {cidade} pesquisa no Google e não encontra um site de vocês, ele acaba chamando o concorrente. Um site próprio passa confiança e leva o contato direto para o WhatsApp da {nome}.
-Olha esse modelo: {link}
-Quer que eu monte uma prévia?`
+          id: 'clinica_t1_04',
+          texto: `Oi, estava vendo clínicas em {cidade} e a {nome} apareceu no Google.
+Só que encontrei o seguinte: {gancho}
+A ficha tem telefone, mas falta um lugar único com especialidades, avaliações e botão para chamar no WhatsApp.
+Hoje quem cuida disso é a recepção ou vocês deixam o contato só nas redes?`
+        }
+      ],
+      toque2: [
+        {
+          id: 'clinica_t2_01',
+          texto: `Oi, passando para retomar a conversa com a {nome}.
+O ponto que levantei foi este: {gancho}
+Separei um exemplo de 1 minuto para você ver como a página funcionaria em {cidade}: {link}
+Dá uma olhada e me diz se faz sentido para vocês.`
         },
         {
-          id: 'geral-outros-05',
-          estilo: 'dor',
-          titulo: 'Depender só de rede social',
-          texto: `Opa, tudo bem na {nome}?
-Depender só de rede social na hora de fechar cliente deixa dúvida. Um site simples e rápido em {cidade} resolve isso e ainda economiza mensalidade de plataforma.
-Veja o modelo: {link}
-Pagamento único, entrega em até 48h.`
+          id: 'clinica_t2_02',
+          texto: `Oi, {nome}, passando só para retomar.
+O que notei em {cidade} foi isto: {gancho}
+Deixei um exemplo de 1 minuto com botão de avaliação e contato direto no WhatsApp: {link}
+Se fizer sentido, adapto para a clínica de vocês; se não, encerro por aqui.`
         },
         {
-          id: 'geral-outros-06',
-          estilo: 'dor',
-          titulo: 'Não aparecer no Google',
-          texto: `Boa tarde, equipe da {nome}!
-Negócio local de {cidade} que não aparece no Google perde cliente todo dia para quem aparece. Montei um modelo de site rápido, com botão direto para o WhatsApp de vocês.
-Olha aqui: {link}
-Posso personalizar com a identidade da {nome}.`
+          id: 'clinica_t2_03',
+          texto: `Olá, deixo aqui o exemplo que comentei com a {nome}.
+Recapitulando o que vi em {cidade}: {gancho}
+Aqui está um exemplo de 1 minuto de como um caminho direto para o WhatsApp funcionaria na clínica: {link}
+Se não for útil agora, é só me dizer que eu não insisto.`
         },
         {
-          id: 'geral-outros-07',
-          estilo: 'portfolio',
-          titulo: 'Portfólio local + entrega em 48h',
-          texto: `Fala, pessoal da {nome}!
-Sou desenvolvedor em {cidade} e estou montando portfólio local com sites para negócios da região. Esse modelo aqui funciona para vários ramos:
-{link}
-Se curtirem, entrego a versão de vocês em até 48h, com pagamento único.`
+          id: 'clinica_t2_04',
+          texto: `Oi, {nome}, prometo ser rápido.
+Retomando em uma frase: {gancho}
+Aqui está um exemplo de 1 minuto de como eu resolveria isso para uma clínica em {cidade}: {link}
+Vale a pena eu adaptar essa ideia para vocês ou prefere que eu encerre?`
+        }
+      ],
+      toque3: [
+        {
+          id: 'clinica_t3_01',
+          texto: `Oi, esta é minha última mensagem sobre a {nome}.
+Se quiser ver como a página ficaria, responde “manda” que eu te envio.
+Se não for o momento aí em {cidade}, sem problema e não insisto mais.`
         },
         {
-          id: 'geral-outros-08',
-          estilo: 'portfolio',
-          titulo: 'Site completo com localização e WhatsApp',
-          texto: `Opa, tudo certo na {nome}?
-Esse é um dos meus modelos de portfólio em {cidade}: site profissional com apresentação do negócio, localização e contato direto no WhatsApp.
-Confere: {link}
-Consigo deixar com a cara da {nome} em 48h, sem mensalidade.`
+          id: 'clinica_t3_02',
+          texto: `Olá, não quero tomar mais seu tempo na {nome}.
+Se quiser receber o exemplo, é só responder “manda”.
+Se preferir deixar para outro momento em {cidade}, tudo certo e encerro por aqui.`
+        },
+        {
+          id: 'clinica_t3_03',
+          texto: `Oi, última mensagem da minha parte para a {nome}.
+Se fizer sentido ver a página, responde “manda” que eu envio na hora.
+Se não for prioridade em {cidade}, fico tranquilo e não volto a escrever.`
+        },
+        {
+          id: 'clinica_t3_04',
+          texto: `Bom dia, encerro minha parte por aqui.
+Se quiser que eu mande o exemplo para a {nome}, responde só “manda”.
+Se não for o momento aí em {cidade}, pode ficar tranquilo que não volto a insistir.`
+        }
+      ]
+    },
+    outros: {
+      nome: 'Outros',
+      toque1: [
+        {
+          id: 'outros_t1_01',
+          texto: `Oi, encontrei a {nome} em {cidade} enquanto olhava negócios da região.
+Uma coisa que anotei: {gancho}
+Isso já está resolvido do lado de vocês ou ainda não foi para frente?`
+        },
+        {
+          id: 'outros_t1_02',
+          texto: `Olá, tudo certo com a {nome}?
+Vi vocês em {cidade} e reparei no seguinte: {gancho}
+Queria só confirmar: esse ponto está em aberto ou já está encaminhado?`
+        },
+        {
+          id: 'outros_t1_03',
+          texto: `Oi, achei a {nome} em {cidade} e queria confirmar uma coisa.
+O que me chamou atenção foi isto: {gancho}
+Vocês já cuidaram disso ou faz parte do que ainda está pendente por aí?`
+        },
+        {
+          id: 'outros_t1_04',
+          texto: `Bom dia, encontrei a {nome} em {cidade}.
+Um detalhe que registrei: {gancho}
+Ele está nos planos de vocês para agora ou nem é prioridade?`
+        }
+      ],
+      toque2: [
+        {
+          id: 'outros_t2_01',
+          texto: `Olá, {nome}, voltando rapidamente ao que comentei.
+O ponto que anotei foi este: {gancho}
+Deixei um exemplo de 1 minuto de como isso funcionaria na prática em {cidade}: {link}
+Se fizer sentido, eu adapto para vocês; se não, encerro por aqui.`
+        },
+        {
+          id: 'outros_t2_02',
+          texto: `Oi, {nome}, passando para retomar em uma frase.
+O que observei em {cidade} foi isto: {gancho}
+Aqui está um exemplo de 1 minuto para você ver na prática o que eu disse: {link}
+Me diz se vale seguir com a conversa ou se é melhor deixar para depois.`
+        },
+        {
+          id: 'outros_t2_03',
+          texto: `Olá, deixo aqui o exemplo que comentei com a {nome}.
+Recapitulando o que vi em {cidade}: {gancho}
+Separei um exemplo de 1 minuto de como isso se aplicaria ao negócio de vocês: {link}
+Se não fizer sentido, fico tranquilo e não insisto.`
+        },
+        {
+          id: 'outros_t2_04',
+          texto: `Oi, {nome}, só um retorno rápido.
+Sobre o que reparei em {cidade}: {gancho}
+Separei um exemplo de 1 minuto para você avaliar sem compromisso: {link}
+Vale a pena eu adaptar essa ideia para a {nome}?`
+        }
+      ],
+      toque3: [
+        {
+          id: 'outros_t3_01',
+          texto: `Oi, {nome}, esta é a última vez que apareço por aqui.
+Se quiser ver aquele exemplo que comentei, responde “manda” que eu envio.
+Se não for o momento aí em {cidade}, sem problema e não insisto mais.`
+        },
+        {
+          id: 'outros_t3_02',
+          texto: `Olá, encerro por aqui meu contato com a {nome}.
+Se quiser receber aquele exemplo, é só responder “manda”.
+Se preferir deixar para outro momento em {cidade}, tudo certo e não volto a escrever.`
+        },
+        {
+          id: 'outros_t3_03',
+          texto: `Oi, esta é minha última mensagem.
+Se fizer sentido ver na prática o que eu comentei, responde “manda” que eu envio.
+Se não for prioridade para a {nome} em {cidade}, fico tranquilo e encerro.`
+        },
+        {
+          id: 'outros_t3_04',
+          texto: `Bom dia, deixo a {nome} à vontade para seguir o dia em {cidade}.
+Se quiser receber o exemplo, responde só “manda” que eu envio.
+Se não for prioridade agora, fica tranquilo que não volto a escrever.`
         }
       ]
     }
   };
 
-  global.PROSPECTFLOW_TEMPLATES = {
-    versao: 1,
-    estilos: ESTILOS,
-    nichos: NICHOS
-  };
+  global.PROSPECTFLOW_TEMPLATES = NICHOS;
 })(typeof window !== 'undefined' ? window : globalThis);
